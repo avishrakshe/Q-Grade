@@ -27,7 +27,7 @@ console.log(`RPC ${redactUrl(url)}${isPublic ? " (public)" : ""}\n`);
 const evidence = new EvidenceStore();
 const now = new Date();
 const reader = new SolanaReader(
-  new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 2 } : { perSecond: 20, concurrency: 6 }),
+  new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 2, heavyPerSecond: 1 } : { perSecond: 20, concurrency: 6 }),
   evidence,
 );
 const deps = { reader, registry: new EmptyRegistry(), now };

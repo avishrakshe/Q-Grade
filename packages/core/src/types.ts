@@ -97,8 +97,10 @@ export interface MintInfo {
 
 export interface MarketCap {
   usd: number | null;
-  basis: "market_cap" | "fdv" | null;
+  basis: "market_cap" | "fdv" | "solana_supply" | null;
   evidenceId: EvidenceId | null;
+  /** why usd is null when CoinGecko did return a figure */
+  note?: string;
 }
 
 export interface AssetRating {

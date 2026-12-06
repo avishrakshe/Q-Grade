@@ -26,36 +26,45 @@ export function redactUrl(url: string): string {
   return url.replace(/(api[-_]?key=)[^&]+/gi, "$1***");
 }
 
+/** Methods that public RPC nodes throttle much harder than account reads. */
+export const HEAVY_METHODS = new Set(["getTransaction", "getSignaturesForAddress", "getProgramAccounts"]);
+
 export class HttpTransport implements RpcTransport {
   private id = 0;
   private limiter: RateLimiter;
+  private heavy: RateLimiter;
   constructor(
     private readonly url: string,
-    opts: { perSecond?: number; concurrency?: number } = {},
+    opts: { perSecond?: number; concurrency?: number; heavyPerSecond?: number; maxTries?: number } = {},
   ) {
     this.limiter = new RateLimiter(opts.perSecond ?? 8, opts.concurrency ?? 4, 1000);
+    // heavy calls get their own, slower lane (on top of the shared one)
+    this.heavy = new RateLimiter(Math.max(1, Math.round((opts.heavyPerSecond ?? opts.perSecond ?? 8) * 10)), 2, 10_000);
+    this.maxTries = opts.maxTries ?? 8;
   }
+  private readonly maxTries: number;
   call(method: string, params: unknown[]): Promise<unknown> {
-    return this.limiter.run(() =>
-      withRetry(
-        async () => {
-          const res = await fetch(this.url, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ jsonrpc: "2.0", id: ++this.id, method, params }),
-          });
-          if (!res.ok) throw new HttpError(res.status, `RPC ${method} HTTP ${res.status} (${redactUrl(this.url)})`);
-          const j = (await res.json()) as { result?: unknown; error?: { code: number; message: string } };
-          if (j.error) {
-            // -32005 / 429-ish node errors are retryable
-            if (j.error.code === -32005 || j.error.code === 429) throw new HttpError(429, j.error.message);
-            throw new RpcError(method, j.error.code, `RPC ${method}: ${j.error.message}`);
-          }
-          return j.result;
-        },
-        { maxTries: 5, baseDelayMs: 600 },
-      ),
-    );
+    const once = () => this.limiter.run(() => this.post(method, params));
+    const attempt = HEAVY_METHODS.has(method) ? () => this.heavy.run(once) : once;
+    return withRetry(attempt, { maxTries: this.maxTries, baseDelayMs: 1000, maxDelayMs: 30_000 });
+  }
+  private async post(method: string, params: unknown[]): Promise<unknown> {
+    const res = await fetch(this.url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: ++this.id, method, params }),
+    });
+    if (!res.ok) {
+      const ra = Number(res.headers.get("retry-after"));
+      throw new HttpError(res.status, `RPC ${method} HTTP ${res.status} (${redactUrl(this.url)})`, Number.isFinite(ra) && ra > 0 ? ra * 1000 : undefined);
+    }
+    const j = (await res.json()) as { result?: unknown; error?: { code: number; message: string } };
+    if (j.error) {
+      // -32005 / 429-ish node errors are retryable
+      if (j.error.code === -32005 || j.error.code === 429) throw new HttpError(429, j.error.message);
+      throw new RpcError(method, j.error.code, `RPC ${method}: ${j.error.message}`);
+    }
+    return j.result;
   }
 }
 
@@ -72,6 +81,26 @@ export class RecordingTransport implements RpcTransport {
       if (e instanceof RpcError) this.recorded[rpcKey(method, params)] = { __rpcError: { code: e.code, message: e.message } };
       throw e;
     }
+  }
+}
+
+/** Deduplicates identical in-flight / repeated calls within a process (assets share authorities). */
+export class DedupeTransport implements RpcTransport {
+  private inflight = new Map<string, Promise<unknown>>();
+  constructor(
+    private readonly inner: RpcTransport,
+    private readonly max = 20_000,
+  ) {}
+  call(method: string, params: unknown[]) {
+    const k = rpcKey(method, params);
+    let p = this.inflight.get(k);
+    if (!p) {
+      if (this.inflight.size >= this.max) this.inflight.clear();
+      p = this.inner.call(method, params);
+      p.catch(() => this.inflight.delete(k));
+      this.inflight.set(k, p);
+    }
+    return p;
   }
 }
 
@@ -153,6 +182,55 @@ export class SolanaReader {
       value: AccountJson | null;
     };
     return { value: r.value, slot: r.context.slot, evidenceId: this.record("getAccountInfo", params, r, r.context.slot) };
+  }
+
+  async getBalance(address: string): Promise<{ lamports: number; slot: number; evidenceId: EvidenceId }> {
+    const params = [address, { commitment: "confirmed" }];
+    const r = (await this.transport.call("getBalance", params)) as { context: { slot: number }; value: number };
+    return { lamports: r.value, slot: r.context.slot, evidenceId: this.record("getBalance", params, r, r.context.slot) };
+  }
+
+  /** Parsed token accounts of an owner for one token program. */
+  async getTokenAccountsByOwner(
+    owner: string,
+    programId: string,
+  ): Promise<{ accounts: { pubkey: string; mint: string; amount: string; decimals: number; uiAmount: number }[]; slot: number; evidenceId: EvidenceId }> {
+    const params = [owner, { programId }, { encoding: "jsonParsed", commitment: "confirmed" }];
+    const r = (await this.transport.call("getTokenAccountsByOwner", params)) as {
+      context: { slot: number };
+      value: { pubkey: string; account: AccountJson }[];
+    };
+    const accounts = r.value.flatMap((v) => {
+      if (!isParsed(v.account.data)) return [];
+      const info = v.account.data.parsed.info as {
+        mint: string;
+        tokenAmount: { amount: string; decimals: number; uiAmount: number | null; uiAmountString: string };
+      };
+      return [
+        {
+          pubkey: v.pubkey,
+          mint: info.mint,
+          amount: info.tokenAmount.amount,
+          decimals: info.tokenAmount.decimals,
+          uiAmount: Number(info.tokenAmount.uiAmountString),
+        },
+      ];
+    });
+    return { accounts, slot: r.context.slot, evidenceId: this.record("getTokenAccountsByOwner", params, r, r.context.slot) };
+  }
+
+  async getProgramAccounts(
+    programId: string,
+    filters: unknown[],
+  ): Promise<{ accounts: { pubkey: string; data: string; lamports: number }[]; evidenceId: EvidenceId }> {
+    const params = [programId, { encoding: "base64", commitment: "confirmed", filters }];
+    const r = (await this.transport.call("getProgramAccounts", params)) as { pubkey: string; account: AccountJson }[];
+    const accounts = r.map((x) => ({
+      pubkey: x.pubkey,
+      data: Array.isArray(x.account.data) ? String(x.account.data[0]) : "",
+      lamports: x.account.lamports,
+    }));
+    return { accounts, evidenceId: this.record("getProgramAccounts", params, r) };
   }
 
   async getSignatures(address: string, limit: number): Promise<{ sigs: SignatureInfo[]; evidenceId: EvidenceId }> {

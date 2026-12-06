@@ -33,7 +33,7 @@ mkdirSync(join(outDir, "cg"), { recursive: true });
 
 const { url, isPublic } = resolveRpcUrl(process.env);
 console.log(`RPC: ${redactUrl(url)}${isPublic ? " (public — slow, set SOLANA_RPC_URL for speed)" : ""}`);
-const live = new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 2 } : { perSecond: 20, concurrency: 6 });
+const live = new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 2, heavyPerSecond: 1 } : { perSecond: 20, concurrency: 6 });
 
 const only = process.argv.slice(2);
 const save = (name: string, recordedAt: string, rpc: Record<string, unknown>) => {

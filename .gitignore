@@ -25,3 +25,7 @@ data/cache
 .DS_Store
 Thumbs.db
 *.log
+
+# local keypairs (devnet payer, program deploy keys)
+.keys/
+programs/**/target/deploy/*-keypair.json

@@ -41,6 +41,8 @@ export class RateLimiter {
 export interface RetryOptions {
   maxTries: number;
   baseDelayMs: number;
+  /** cap for exponential backoff (Retry-After from the server may exceed it) */
+  maxDelayMs?: number;
   sleep?: (ms: number) => Promise<void>;
 }
 
@@ -69,7 +71,7 @@ export async function withRetry<T>(fn: () => Promise<T>, opts: RetryOptions): Pr
     } catch (e) {
       lastErr = e;
       if (!isRetryable(e) || attempt === opts.maxTries - 1) throw e;
-      const backoff = opts.baseDelayMs * 2 ** attempt + Math.floor(Math.random() * opts.baseDelayMs);
+      const backoff = Math.min(opts.maxDelayMs ?? Infinity, opts.baseDelayMs * 2 ** attempt) + Math.floor(Math.random() * opts.baseDelayMs);
       const wait = e instanceof HttpError && e.retryAfterMs ? Math.max(e.retryAfterMs, backoff) : backoff;
       await sleep(wait);
     }

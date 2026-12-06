@@ -7,6 +7,10 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@q-grade/core": "workspace:*"
+    "@q-grade/core": "workspace:*",
+    "p-limit": "^7.3.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
   }
 }

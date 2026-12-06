@@ -217,21 +217,66 @@ export async function tokensMulti(
   return { tokens };
 }
 
-/** Market cap with FDV fallback, labelled. Never invents a value. */
+/**
+ * Value exposed on Solana, labelled. Never invents a value.
+ * - market_cap: CoinGecko market cap, when it is not larger than Solana supply × price
+ * - solana_supply: CoinGecko's verified market cap counts every chain (e.g. USDC); a Solana mint
+ *   authority only controls Solana supply, so we use Solana supply × price (= onchain fdv_usd)
+ * - fdv: no market cap available; FDV used and labelled
+ */
 export function marketCapOf(
   t: TokenData | undefined,
   evidenceId: string | null,
 ): {
   usd: number | null;
-  basis: "market_cap" | "fdv" | null;
+  basis: "market_cap" | "fdv" | "solana_supply" | null;
   evidenceId: string | null;
+  note?: string;
 } {
   if (!t) return { usd: null, basis: null, evidenceId: null };
   const mc = toNum(t.attributes.market_cap_usd);
-  if (mc !== null && mc > 0) return { usd: mc, basis: "market_cap", evidenceId };
   const fdv = toNum(t.attributes.fdv_usd);
-  if (fdv !== null && fdv > 0) return { usd: fdv, basis: "fdv", evidenceId };
+  if (mc !== null && mc > 0) {
+    if (fdv !== null && fdv > 0 && mc > fdv * 1.01) return { usd: fdv, basis: "solana_supply", evidenceId };
+    return { usd: mc, basis: "market_cap", evidenceId };
+  }
+  if (fdv !== null && fdv > 0) {
+    // No verified market cap: FDV is price × raw supply. For thin tokens with huge supplies that number is meaningless,
+    // so above FDV_MAX_LIQUIDITY_MULTIPLE × onchain liquidity we report it as unknown instead of using it.
+    const reserve = toNum(t.attributes.total_reserve_in_usd);
+    if (reserve === null || fdv > reserve * FDV_MAX_LIQUIDITY_MULTIPLE)
+      return {
+        usd: null,
+        basis: "fdv",
+        evidenceId,
+        note: `FDV ${fdv.toExponential(2)} USD not credible against ${reserve === null ? "unknown" : reserve.toFixed(0)} USD liquidity`,
+      };
+    return { usd: fdv, basis: "fdv", evidenceId };
+  }
   return { usd: null, basis: null, evidenceId };
+}
+
+/** FDV (no CoinGecko market cap) is only used as exposed value when it is at most this multiple of pool liquidity. */
+export const FDV_MAX_LIQUIDITY_MULTIPLE = 1000;
+
+// ---------- Coins list with platforms (one call: coin id -> Solana mint) ----------
+export const CoinListSchema = z.array(
+  z.looseObject({
+    id: z.string(),
+    symbol: z.string(),
+    name: z.string(),
+    platforms: z.record(z.string(), z.string().nullable()).optional(),
+  }),
+);
+/** GET /coins/list?include_platform=true -> Map coinId -> Solana mint */
+export async function solanaMintsByCoinId(cg: CgClient): Promise<{ map: Map<string, string>; evidenceId: string }> {
+  const r = await cg.get("/coins/list", { include_platform: true }, CoinListSchema, TTL.tokenInfo);
+  const map = new Map<string, string>();
+  for (const c of r.data) {
+    const m = c.platforms?.solana;
+    if (m) map.set(c.id, m.trim());
+  }
+  return { map, evidenceId: r.evidenceId };
 }
 
 // ---------- Simple token price (Analyst: up to 100 addresses) ----------

@@ -15,7 +15,9 @@ describe("CoinGecko endpoints (recorded responses)", () => {
     const usdc = tokens.get("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
     expect(usdc?.data.attributes.symbol).toBe("USDC");
     const cap = marketCapOf(usdc?.data, usdc?.evidenceId ?? null);
-    expect(cap.basis).toBe("market_cap");
+    // CoinGecko's verified USDC market cap spans all chains; only Solana supply is at stake here
+    expect(cap.basis).toBe("solana_supply");
+    expect(cap.usd).toBeCloseTo(Number(usdc!.data.attributes.fdv_usd));
     expect(cap.usd).toBeGreaterThan(1e9);
     expect(cap.evidenceId).toMatch(/^cg_/);
   });
@@ -26,11 +28,18 @@ describe("CoinGecko endpoints (recorded responses)", () => {
   });
 
   it("marketCapOf falls back to FDV, labelled, and never invents", () => {
-    const t = (mc: string | null, fdv: string | null) =>
-      ({ id: "x", attributes: { address: "a", name: "n", symbol: "s", market_cap_usd: mc, fdv_usd: fdv } }) as never;
+    const t = (mc: string | null, fdv: string | null, reserve: string | null = "10") =>
+      ({ id: "x", attributes: { address: "a", name: "n", symbol: "s", market_cap_usd: mc, fdv_usd: fdv, total_reserve_in_usd: reserve } }) as never;
     expect(marketCapOf(t(null, "50"), "e").basis).toBe("fdv");
     expect(marketCapOf(t("0.0", "50"), "e")).toMatchObject({ usd: 50, basis: "fdv" });
+    // FDV without a market cap is refused when it dwarfs liquidity (dust tokens with absurd supplies)
+    const dust = marketCapOf(t(null, "60000000000000", "1.2"), "e");
+    expect(dust).toMatchObject({ usd: null, basis: "fdv", evidenceId: "e" });
+    expect(dust.note).toMatch(/not credible/);
+    expect(marketCapOf(t(null, "50", null), "e").usd).toBeNull();
     expect(marketCapOf(t(null, null), "e")).toMatchObject({ usd: null, basis: null });
+    expect(marketCapOf(t("40", "50"), "e")).toMatchObject({ usd: 40, basis: "market_cap" });
+    expect(marketCapOf(t("500", "50"), "e")).toMatchObject({ usd: 50, basis: "solana_supply" });
     expect(marketCapOf(undefined, null).usd).toBeNull();
   });
 

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: #0d1117;
+  --color-panel: #121821;
+  --color-panel2: #1a2230;
+  --color-line: #263041;
+  --color-fg: #e6edf3;
+  --color-muted: #8b96a5;
+  --color-accent: #6cb6ff;
+  --color-good: #2fa8a0;
+  --color-watch: #b8941f;
+  --color-bad: #e0457b;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
