@@ -1,0 +1,206 @@
+{
+ "/onchain/networks/solana/tokens/multi/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump,2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo,J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn?{}": {
+  "body": {
+   "data": [
+    {
+     "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "type": "token",
+     "attributes": {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "decimals": 6,
+      "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+      "coingecko_coin_id": "usd-coin",
+      "total_supply": "8189538129068680.0",
+      "normalized_total_supply": "8189538129.06868",
+      "price_usd": "1.0009510274",
+      "fdv_usd": "8197326604.50814",
+      "total_reserve_in_usd": "303315709.067689034870435976955151127911834471550319404864606052262577482460471370842829995744480864987494039684",
+      "volume_usd": {
+       "h24": "528781393.046497"
+      },
+      "market_cap_usd": "68911089147.2595"
+     },
+     "relationships": {
+      "top_pools": {
+       "data": [
+        {
+         "id": "solana_j7JnbW4cAeNbNA2tkqb3QGS6ZQrsDKmS7H3NCdsxzi8",
+         "type": "pool"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "solana_9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+     "type": "token",
+     "attributes": {
+      "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "name": "Fartcoin",
+      "symbol": "Fartcoin",
+      "decimals": 6,
+      "image_url": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg?1729503972",
+      "coingecko_coin_id": "fartcoin",
+      "total_supply": "999913470434549.0",
+      "normalized_total_supply": "999913470.434549",
+      "price_usd": "0.05999316418",
+      "fdv_usd": "59987973.0025211",
+      "total_reserve_in_usd": "4316396.224468472382635289799547250325488184207753036527754874341780086920308211386688",
+      "volume_usd": {
+       "h24": "922225.504668367"
+      },
+      "market_cap_usd": "59987973.363494"
+     },
+     "relationships": {
+      "top_pools": {
+       "data": [
+        {
+         "id": "solana_Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
+         "type": "pool"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "solana_2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "type": "token",
+     "attributes": {
+      "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "name": "PayPal USD",
+      "symbol": "PYUSD",
+      "decimals": 6,
+      "image_url": "https://coin-images.coingecko.com/coins/images/31212/large/PYUSD_Token_Logo_2x.png?1765987788",
+      "coingecko_coin_id": "paypal-usd",
+      "total_supply": "757906813431654.0",
+      "normalized_total_supply": "757906813.431654",
+      "price_usd": "0.9989224721",
+      "fdv_usd": "757090147.710944",
+      "total_reserve_in_usd": "16755176.6502708989767066002782136367594032180377674934966887999145196767883707704142901821226420219486888706275",
+      "volume_usd": {
+       "h24": "3611205.46334256"
+      },
+      "market_cap_usd": "2312608137.81211"
+     },
+     "relationships": {
+      "top_pools": {
+       "data": [
+        {
+         "id": "solana_9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+         "type": "pool"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "solana_J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+     "type": "token",
+     "attributes": {
+      "address": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "name": "Jito Staked SOL",
+      "symbol": "JitoSOL",
+      "decimals": 9,
+      "image_url": "https://coin-images.coingecko.com/coins/images/28046/large/JitoSOL_Token_Logo_Green.png?1779807693",
+      "coingecko_coin_id": "jito-staked-sol",
+      "total_supply": "7622207089589377.0",
+      "normalized_total_supply": "7622207.08958938",
+      "price_usd": "80.6576292105",
+      "fdv_usd": "614789153.197642",
+      "total_reserve_in_usd": "4394222.33553196977053232669835655165519146131956932071414037120991574724748767343972957800767",
+      "volume_usd": {
+       "h24": "5986873.03480054"
+      },
+      "market_cap_usd": "614773009.844934"
+     },
+     "relationships": {
+      "top_pools": {
+       "data": [
+        {
+         "id": "solana_Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp",
+         "type": "pool"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "evidence": {
+   "source": "coingecko",
+   "path": "/onchain/networks/solana/tokens/multi/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump,2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo,J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "params": {},
+   "fetchedAt": "2026-12-06T22:15:55.850Z",
+   "id": "cg_a793c7ebd99afcaa",
+   "sha256": "d99afcaa3e407f65476514c34b915523d82ff6cbcdb0206927eb50f2e55b4dfc"
+  }
+ },
+ "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info?{}": {
+  "body": {
+   "data": {
+    "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "type": "token",
+    "attributes": {
+     "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "name": "USD Coin",
+     "symbol": "USDC",
+     "decimals": 6,
+     "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+     "image": {
+      "thumb": "https://coin-images.coingecko.com/coins/images/6319/thumb/USDC.png?1769615602",
+      "small": "https://coin-images.coingecko.com/coins/images/6319/small/USDC.png?1769615602",
+      "large": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602"
+     },
+     "banner_image_url": null,
+     "coingecko_coin_id": "usd-coin",
+     "websites": [
+      "https://www.circle.com/en/usdc"
+     ],
+     "discord_url": "https://discord.com/invite/buildoncircle",
+     "farcaster_url": null,
+     "zora_url": null,
+     "telegram_handle": null,
+     "twitter_handle": null,
+     "description": "USDC is a fully collateralized US dollar stablecoin. USDC is the bridge between dollars and trading on cryptocurrency exchanges. The technology behind CENTRE makes it possible to exchange value between people, businesses and financial institutions just like email between mail services and texts between SMS providers. We believe by removing artificial economic borders, we can create a more inclusive global economy.",
+     "gt_score": 79.22077922077922,
+     "gt_score_details": {
+      "pool": 57.143,
+      "transaction": 100,
+      "creation": 0,
+      "info": 100,
+      "holders": 87.5
+     },
+     "gt_verified": true,
+     "categories": [],
+     "gt_category_ids": [],
+     "holders": {
+      "count": 9684990,
+      "distribution_percentage": {
+       "top_10": "39.3675",
+       "11_20": "5.4767",
+       "21_40": "4.8892",
+       "rest": "50.2666"
+      },
+      "last_updated": "2026-12-06T22:01:11Z"
+     },
+     "mint_authority": "yes",
+     "freeze_authority": "yes",
+     "is_honeypot": "unknown",
+     "is_nsfw": false,
+     "developer_address": null,
+     "developer_holding_percentage": null
+    }
+   }
+  },
+  "evidence": {
+   "source": "coingecko",
+   "path": "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info",
+   "params": {},
+   "fetchedAt": "2026-12-06T22:15:56.288Z",
+   "id": "cg_b910c5343d83e76b",
+   "sha256": "3d83e76b4fc0ac534b949e093b774beb45f92bfe438080013d95a9003829fb62"
+  }
+ }
+}

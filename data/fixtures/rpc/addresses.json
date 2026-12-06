@@ -1,0 +1,226 @@
+{
+ "recordedAt": "2026-12-06T22:12:33.973Z",
+ "rpc": {
+  "getAccountInfo [\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345808
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 241230698,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345809
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 75027702,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"BPFLoaderUpgradeab1e11111111111111111111111\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345809
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 1,
+    "owner": "NativeLoader1111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 37
+   }
+  },
+  "getAccountInfo [\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345811
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 12171440,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"SMPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345811
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 4443440,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345814
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 6412493637,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345814
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 1857402515,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345816
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 50334585,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345817
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 99851581,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345818
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 126028466,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345820
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 10013759947,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345821
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 1261734271,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  },
+  "getAccountInfo [\"PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY\",{\"commitment\":\"confirmed\",\"dataSlice\":{\"length\":0,\"offset\":0},\"encoding\":\"base64\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345822
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": true,
+    "lamports": 1216443,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 36
+   }
+  }
+ }
+}

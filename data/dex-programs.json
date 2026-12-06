@@ -1,0 +1,13 @@
+{
+  "_note": "Program IDs verified against mainnet by packages/core/test/addresses.test.ts. dex_ids are filled in Phase 2 from real CoinGecko pool responses, never guessed.",
+  "programs": [
+    { "name": "Raydium AMM v4", "programId": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8", "dex_ids": [] },
+    { "name": "Raydium CLMM", "programId": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK", "dex_ids": [] },
+    { "name": "Raydium CPMM", "programId": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C", "dex_ids": [] },
+    { "name": "Orca Whirlpool", "programId": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc", "dex_ids": [] },
+    { "name": "Meteora DLMM", "programId": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo", "dex_ids": [] },
+    { "name": "Pump.fun", "programId": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P", "dex_ids": [] },
+    { "name": "PumpSwap AMM", "programId": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA", "dex_ids": [] },
+    { "name": "Phoenix", "programId": "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY", "dex_ids": [] }
+  ]
+}

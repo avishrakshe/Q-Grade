@@ -1,0 +1,230 @@
+{
+ "recordedAt": "2026-12-06T22:12:33.975Z",
+ "rpc": {
+  "getAccountInfo [\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345823
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "decimals": 6,
+       "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+       "isInitialized": true,
+       "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+       "supply": "8189257375259097"
+      },
+      "type": "mint"
+     },
+     "program": "spl-token",
+     "space": 82
+    },
+    "executable": false,
+    "lamports": 564000105209,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "rentEpoch": 18446744073709552000,
+    "space": 82
+   }
+  },
+  "getAccountInfo [\"BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345825
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "isInitialized": true,
+       "numRequiredSigners": 2,
+       "numValidSigners": 4,
+       "signers": [
+        "42XHrxUX5skic589HER817BWiJ5xvhJurrFVKjYCPwnb",
+        "BwdZnHHaC7Ho7xAAirLqWVLa9m7iWMkUN7PiZknActzy",
+        "Cf4s35LcAf9YC7wpdXTSxFg3i3GrvSYMavCVVefw3jd",
+        "HvhFE75zWkXvL7gAyjvatQcNrPA99ttFEz78kAgPF31v"
+       ]
+      },
+      "type": "multisig"
+     },
+     "program": "spl-token",
+     "space": 355
+    },
+    "executable": false,
+    "lamports": 55633622,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "rentEpoch": 18446744073709552000,
+    "space": 355
+   }
+  },
+  "getAccountInfo [\"7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345824
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "isInitialized": true,
+       "numRequiredSigners": 2,
+       "numValidSigners": 4,
+       "signers": [
+        "Af4XfMtaHRR68pfHFoDGVP7nKmywrAuDQWjhHpbbtFjM",
+        "8xZVZQV3yb1kqzwX5Zdte4yuFncWcEn6A1GjjF7oL1M5",
+        "FAAQopHzHu7WG4QAij7w9QVjAp33dQDfK73AGhKhpbFk",
+        "5nbc9tTyc2Kw9rynSfB4mhGMhRtbAE8juucm4TEkzDy5"
+       ]
+      },
+      "type": "multisig"
+     },
+     "program": "spl-token",
+     "space": 355
+    },
+    "executable": false,
+    "lamports": 16361680,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "rentEpoch": 18446744073709552000,
+    "space": 355
+   }
+  },
+  "getAccountInfo [\"BwdZnHHaC7Ho7xAAirLqWVLa9m7iWMkUN7PiZknActzy\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345829
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 972500005,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"42XHrxUX5skic589HER817BWiJ5xvhJurrFVKjYCPwnb\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345829
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 4458396438,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"Cf4s35LcAf9YC7wpdXTSxFg3i3GrvSYMavCVVefw3jd\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345829
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 4757320043,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"HvhFE75zWkXvL7gAyjvatQcNrPA99ttFEz78kAgPF31v\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345830
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 992200013,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"8xZVZQV3yb1kqzwX5Zdte4yuFncWcEn6A1GjjF7oL1M5\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345831
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 999880003,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"FAAQopHzHu7WG4QAij7w9QVjAp33dQDfK73AGhKhpbFk\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345832
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 999940003,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"Af4XfMtaHRR68pfHFoDGVP7nKmywrAuDQWjhHpbbtFjM\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345833
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 999680003,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  },
+  "getAccountInfo [\"5nbc9tTyc2Kw9rynSfB4mhGMhRtbAE8juucm4TEkzDy5\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345835
+   },
+   "value": {
+    "data": [
+     "",
+     "base64"
+    ],
+    "executable": false,
+    "lamports": 999920000,
+    "owner": "11111111111111111111111111111111",
+    "rentEpoch": 18446744073709552000,
+    "space": 0
+   }
+  }
+ }
+}

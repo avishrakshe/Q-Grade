@@ -1,0 +1,32 @@
+{
+ "recordedAt": "2026-12-06T22:12:36.745Z",
+ "rpc": {
+  "getAccountInfo [\"9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "apiVersion": "4.5.0-rc.1",
+    "slot": 478345836
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "decimals": 6,
+       "freezeAuthority": null,
+       "isInitialized": true,
+       "mintAuthority": null,
+       "supply": "999913465963485"
+      },
+      "type": "mint"
+     },
+     "program": "spl-token",
+     "space": 82
+    },
+    "executable": false,
+    "lamports": 290082479787,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "rentEpoch": 18446744073709552000,
+    "space": 82
+   }
+  }
+ }
+}

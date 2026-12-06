@@ -4,19 +4,24 @@
   "description": "Q-Grade: post-quantum readiness ratings (AAA–D) for Solana assets",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12"
   },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:live": "cross-env RUN_LIVE=1 vitest run",
     "lint": "eslint .",
-    "typecheck": "pnpm -r --if-present typecheck",
+    "typecheck": "pnpm -r --if-present typecheck && tsc -p tsconfig.json",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "grade": "tsx scripts/grade.ts",
+    "fixtures:record": "tsx scripts/record-fixtures.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@q-grade/core": "workspace:*",
     "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
     "eslint": "^10.16.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
