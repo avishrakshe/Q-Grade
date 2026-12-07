@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
 import Link from "next/link";
 import { CurrencyProvider, CurrencyToggle } from "@/components/Currency";
 import { MOTION_BOOT, MotionToggle } from "@/components/MotionToggle";
 import { snapshot } from "@/lib/data";
 import "./globals.css";
 
-// Fraunces: soft, "wonky" variable serif for display (SOFT / WONK / opsz axes drive the kinetic headline).
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"], axes: ["SOFT", "WONK", "opsz"] });
-// Bricolage Grotesque: warm, slightly quirky grotesque for body and UI.
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
-const jetMono = JetBrains_Mono({ variable: "--font-jet-mono", subsets: ["latin"] });
+const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"] });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Q-Grade — post-quantum readiness of Solana assets",
@@ -19,58 +17,101 @@ export const metadata: Metadata = {
 };
 
 const NAV = [
-  ["/", "Index"],
+  ["/#index", "Index"],
   ["/sectors", "Sectors"],
   ["/dex", "DEXs"],
   ["/treasuries", "Treasuries"],
   ["/wallet", "Wallet"],
-  ["/register", "Backup"],
   ["/method", "Method"],
 ] as const;
 
+function Mark() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden>
+      <defs>
+        <linearGradient id="qg-m" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffb547" />
+          <stop offset="1" stopColor="#ff5a2f" />
+        </linearGradient>
+      </defs>
+      <rect width="28" height="28" rx="8" fill="url(#qg-m)" />
+      <circle cx="13" cy="13" r="6.2" fill="none" stroke="#140d08" strokeWidth="2.6" />
+      <path d="M16.5 16.5 21 21" stroke="#140d08" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${bricolage.variable} ${jetMono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${interTight.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       </head>
       <body className="flex min-h-full flex-col">
         <CurrencyProvider usdInr={snapshot?.fx?.usdInr ?? null}>
-          <header className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-[1400px] rounded-full border border-line/80 bg-panel/75 shadow-[0_10px_30px_-18px_#6b4a2f55] backdrop-blur-xl">
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 px-5 py-2.5">
-              <Link href="/" className="group flex items-center gap-2" aria-label="Q-Grade home">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-espresso font-[family-name:var(--font-fraunces)] text-lg italic text-cream transition-transform duration-500 group-hover:rotate-[-12deg]">
-                  Q
-                </span>
-                <span className="display text-2xl">Grade</span>
+          <header className="glass sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-[1200px] rounded-full shadow-[0_20px_40px_-24px_#000]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 py-2 pl-3 pr-2">
+              <Link href="/" className="flex items-center gap-2" aria-label="Q-Grade home">
+                <Mark />
+                <span className="display text-lg tracking-[-0.03em]">Q-Grade</span>
               </Link>
-              <nav className="flex flex-wrap gap-1 text-sm">
+              <nav className="flex flex-wrap gap-0.5 text-sm">
                 {NAV.map(([href, label]) => (
-                  <Link key={href} href={href} className="rounded-full px-3 py-1 text-muted transition-colors hover:bg-panel2 hover:text-fg">
+                  <Link key={href} href={href} className="rounded-full px-3 py-1.5 text-muted transition-colors hover:bg-white/5 hover:text-fg">
                     {label}
                   </Link>
                 ))}
               </nav>
-              <div className="ml-auto flex items-center gap-3">
+              <div className="ml-auto flex items-center gap-2">
                 <MotionToggle />
                 <CurrencyToggle />
+                <Link href="/register" className="btn-primary !py-2 !text-[13px]">
+                  Add PQ backup
+                </Link>
               </div>
             </div>
           </header>
-          <main className="mx-auto w-full max-w-[1400px] flex-1 px-6 py-12">{children}</main>
-          <footer className="espresso mt-24 rounded-t-[2.5rem]">
-            <div className="mx-auto grid max-w-[1400px] gap-10 px-6 py-16 md:grid-cols-[2fr_1fr]">
-              <p className="display display-soft text-5xl md:text-7xl">
-                Who holds the keys,
-                <br />
-                <span className="italic text-[#f2a57c]">and are they ready?</span>
-              </p>
-              <div className="space-y-2 self-end text-xs text-[#b7a895]">
-                <p>Ratings describe who controls an asset onchain. They are not investment advice.</p>
+          <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 py-14">{children}</main>
+          <footer className="relative mt-28 overflow-hidden border-t border-line">
+            <div className="mx-auto grid max-w-[1200px] gap-10 px-5 pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Mark />
+                  <span className="display text-xl">Q-Grade</span>
+                </div>
+                <p className="mt-4 max-w-sm text-sm text-muted">
+                  Who holds the keys behind Solana assets, and are they ready for quantum computers? Ratings describe onchain control, not
+                  investment merit.
+                </p>
+              </div>
+              <div className="space-y-2 text-sm">
+                <p className="text-faint">Explore</p>
+                {NAV.map(([href, label]) => (
+                  <Link key={href} href={href} className="block text-muted hover:text-fg">
+                    {label}
+                  </Link>
+                ))}
+              </div>
+              <div className="space-y-2 text-xs text-muted">
+                <p className="text-sm text-faint">Notes</p>
                 <p>QAMC is a stress test, not a price.</p>
-                <p>Data provided by CoinGecko · Solana RPC · Backup registry: devnet prototype, not the official Solana program.</p>
+                <p>Backup registry: devnet prototype — not the official Solana program.</p>
+                <p>
+                  Data provided by{" "}
+                  <a href="https://www.coingecko.com" target="_blank" rel="noreferrer" className="text-fg underline decoration-dotted">
+                    CoinGecko
+                  </a>{" "}
+                  · Solana RPC.
+                </p>
               </div>
             </div>
+            <p
+              aria-hidden
+              className="display pointer-events-none mt-10 select-none text-center text-[clamp(6rem,22vw,20rem)] leading-[0.78] tracking-[-0.07em]"
+              style={{ background: "linear-gradient(180deg,#2b241e,#0b0907 85%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
+            >
+              Q-GRADE
+            </p>
           </footer>
         </CurrencyProvider>
       </body>

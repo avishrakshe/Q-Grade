@@ -3,11 +3,14 @@ import { Suspense } from "react";
 import type { AssetRating, MintInfo, Power, SnapshotAsset } from "@q-grade/core";
 import { Money } from "@/components/Currency";
 import { PowerTable } from "@/components/PowerTable";
+import { PriceChart } from "@/components/PriceChart";
+import { TokenLogo } from "@/components/TokenLogo";
 import { Tilt } from "@/components/Tilt";
 import { Addr, Attribution, Card, Ev, GradeBadge } from "@/components/ui";
 import { getAsset, snapshot } from "@/lib/data";
 import { POWER_LABEL, ktcLabel } from "@/lib/format";
 import { liveRating } from "@/lib/live";
+import { chartFor } from "@/lib/market";
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
@@ -61,11 +64,14 @@ async function AssetView({ mint }: { mint: string }) {
           </div>
         </Tilt>
         <div className="min-w-0">
-          <p className="eyebrow">{a.assetType === "program" ? "Program" : "Token"} · Q-Grade</p>
-          <h1 className="display rise mt-3 break-words text-[clamp(3.5rem,8vw,7rem)]">
-            {a.symbol ?? (a.assetType === "program" ? a.name ?? "Program" : "Token")}
+          <p className="badge">
+            <span className="badge-dot">{a.assetType === "program" ? "Program" : "Token"}</span> Q-Grade rating
+          </p>
+          <h1 className="display rise mt-5 flex items-center gap-4 break-words text-[clamp(3rem,7vw,6rem)]">
+            {"cg" in a && a.cg?.imageUrl && <TokenLogo src={a.cg.imageUrl} symbol={a.symbol} size={72} className="shrink-0" />}
+            <span className="min-w-0">{a.symbol ?? (a.assetType === "program" ? a.name ?? "Program" : "Token")}</span>
           </h1>
-          {a.symbol && a.name && <p className="display mt-2 text-3xl italic text-muted">{a.name}</p>}
+          {a.symbol && a.name && <p className="mt-2 text-2xl text-muted">{a.name}</p>}
           <p className="mt-4 text-sm">
             <Addr a={mint} n={8} /> · {a.assetType === "program" ? "program" : token?.is2022 ? "Token-2022" : "SPL Token"} ·{" "}
             <span className="text-muted">{source === "snapshot" ? `snapshot ${snapshot?.generatedAt.slice(0, 10)}` : "live lookup"}</span>
@@ -81,7 +87,7 @@ async function AssetView({ mint }: { mint: string }) {
           </p>
         </div>
         <div className="flex gap-2">
-          <a href={blink} target="_blank" rel="noreferrer" className="rounded-md border border-line px-3 py-1.5 text-sm hover:border-accent">
+          <a href={blink} target="_blank" rel="noreferrer" className="btn-ghost">
             Share as Blink
           </a>
         </div>
@@ -114,6 +120,18 @@ async function AssetView({ mint }: { mint: string }) {
         </div>
       )}
 
+      {"cg" in a && a.cg?.coingeckoId && (
+        <Card>
+          <h2 className="display text-3xl">Market history</h2>
+          <p className="mt-1 text-sm text-muted">CoinGecko /coins/{a.cg.coingeckoId}/market_chart · global figures, not only the Solana supply</p>
+          <div className="mt-5">
+            <Suspense fallback={<p className="text-sm text-muted">Loading CoinGecko history…</p>}>
+              <History id={a.cg.coingeckoId} />
+            </Suspense>
+          </div>
+        </Card>
+      )}
+
       {!!a.crossCheck?.length && (
         <Card className="border-watch/50">
           <p className="text-sm font-medium">CoinGecko vs onchain</p>
@@ -126,13 +144,13 @@ async function AssetView({ mint }: { mint: string }) {
       )}
 
       <Card>
-        <h2 className="display mb-6 text-5xl">Powers and chain of control</h2>
+        <h2 className="display mb-6 text-4xl">Powers and chain of control</h2>
         <PowerTable powers={a.powers as Power[]} />
       </Card>
 
       {token && (
         <Card>
-          <h2 className="display text-5xl">Mint</h2>
+          <h2 className="display text-4xl">Mint</h2>
           <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
             <dt className="text-muted">Token program</dt>
             <dd>
@@ -168,4 +186,10 @@ async function AssetView({ mint }: { mint: string }) {
       </div>
     </div>
   );
+}
+
+async function History({ id }: { id: string }) {
+  const r = await chartFor(id, 90);
+  if ("error" in r) return <p className="text-sm text-muted">CoinGecko history unavailable (NR): {r.error.slice(0, 120)}</p>;
+  return <PriceChart t={r.t} price={r.price} marketCap={r.marketCap} evidenceHref={`/evidence/${r.evidenceId}`} />;
 }

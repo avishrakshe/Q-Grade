@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GRADES, type SnapshotAsset } from "@q-grade/core";
 import { Money } from "@/components/Currency";
+import { TokenLogo } from "@/components/TokenLogo";
 import { Attribution, Card, GradeBadge } from "@/components/ui";
 import { snapshot } from "@/lib/data";
 import { BAND_COLOR, band } from "@/lib/format";
@@ -54,9 +55,10 @@ export default function SectorsPage() {
                 ))}
               </div>
               <p className="mt-1 font-mono text-[11px] text-muted">{counts.map(([g, n]) => `${g} ${n}`).join(" · ")}</p>
-              <ul className="mt-3 space-y-1 text-sm">
+              <ul className="mt-4 space-y-2 text-sm">
                 {top.map((a) => (
-                  <li key={a.asset} className="flex items-center gap-2">
+                  <li key={a.asset} className="flex items-center gap-2.5">
+                    <TokenLogo src={a.cg?.imageUrl} symbol={a.symbol} size={24} />
                     <GradeBadge grade={a.grade} size="sm" />
                     <Link href={`/asset/${a.asset}`} className="hover:underline">
                       {a.symbol ?? a.name}

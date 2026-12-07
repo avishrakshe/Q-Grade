@@ -1,242 +1,379 @@
 import Link from "next/link";
-import { GRADES } from "@q-grade/core";
+import { Suspense } from "react";
+import { GRADES, type AuthorityNode, type SnapshotAsset } from "@q-grade/core";
 import { Countdown } from "@/components/Countdown";
 import { Money } from "@/components/Currency";
 import { ExposureSphere, type SpherePoint } from "@/components/ExposureSphere";
+import { IndexTable, type IndexRow } from "@/components/IndexTable";
 import { Kinetic } from "@/components/Kinetic";
 import { Tilt } from "@/components/Tilt";
-import { Attribution, Card, Ev, GradeBadge } from "@/components/ui";
+import { TokenLogo } from "@/components/TokenLogo";
+import { Attribution, Card, GradeBadge } from "@/components/ui";
 import { snapshot } from "@/lib/data";
-import { BAND_COLOR, BAND_COLOR_DARK, BAND_LABEL, POWER_LABEL, band, ktcLabel, type Band } from "@/lib/format";
+import { BAND_COLOR, BAND_LABEL, band, type Band } from "@/lib/format";
+import { marketsFor } from "@/lib/market";
 
-const BASIS: Record<string, string> = { market_cap: "market cap", fdv: "FDV", solana_supply: "Solana supply" };
+function sectorsOf(a: SnapshotAsset): string[] {
+  const s: string[] = [];
+  if (a.sources.includes("stablecoin")) s.push("stablecoin");
+  if (a.sources.includes("xstock")) s.push("xstock");
+  if (a.assetType === "token" && a.sources.length === 1 && a.sources[0] === "megafilter") s.push("long-tail");
+  if (a.assetType === "program") s.push("program");
+  return s;
+}
+
+function toRow(a: SnapshotAsset): IndexRow {
+  return {
+    asset: a.asset,
+    symbol: a.symbol,
+    name: a.name,
+    logo: a.cg?.imageUrl ?? null,
+    grade: a.grade,
+    ktc: a.ktc,
+    worstPower: a.worstPower,
+    exposed: a.marketCap.usd,
+    basis: a.marketCap.basis,
+    atRisk: a.valueAtRiskUsd,
+    sectors: sectorsOf(a),
+  };
+}
+
+/** Rows + CoinGecko 7-day sparklines (one cached /coins/markets call per 250 ids). */
+async function IndexWithMarkets({ assets }: { assets: SnapshotAsset[] }) {
+  const ids = assets.map((a) => a.cg?.coingeckoId).filter((x): x is string => !!x);
+  const { rows } = await marketsFor(ids);
+  const data = assets.map((a) => {
+    const m = a.cg?.coingeckoId ? rows[a.cg.coingeckoId] : undefined;
+    return { ...toRow(a), spark: m?.spark, change7d: m?.change7d ?? null };
+  });
+  return <IndexTable rows={data} />;
+}
+
+function firstSquads(a: SnapshotAsset): AuthorityNode | null {
+  const walk = (n: AuthorityNode | undefined): AuthorityNode | null => {
+    if (!n) return null;
+    if (n.kind === "squads" && n.threshold) return n;
+    return walk(n.programAuthority) ?? n.members?.map(walk).find(Boolean) ?? null;
+  };
+  for (const p of a.powers) {
+    const hit = walk(p.authority);
+    if (hit) return hit;
+  }
+  return null;
+}
 
 export default function Home() {
   if (!snapshot)
     return (
       <Card>
-        <h1 className="display rise text-5xl">No snapshot yet</h1>
+        <h1 className="display text-5xl">No snapshot yet</h1>
         <p className="mt-4 text-muted">
           Run <code className="font-mono">pnpm scan</code> at the repo root to build <code className="font-mono">data/snapshots/latest.json</code>.
         </p>
       </Card>
     );
   const t = snapshot.totals;
-  const ranked = snapshot.assets.filter((a) => a.assetType === "token" && (a.valueAtRiskUsd ?? 0) > 0).slice(0, 20);
+  const tokens = snapshot.assets.filter((a) => a.assetType === "token");
+  const ranked = tokens.filter((a) => (a.valueAtRiskUsd ?? 0) > 0).sort((a, b) => (b.valueAtRiskUsd ?? 0) - (a.valueAtRiskUsd ?? 0));
   const share = t.exposedValueUsd ? (t.valueAtRiskUsd / t.exposedValueUsd) * 100 : null;
-  const sphere: SpherePoint[] = snapshot.assets.map((a) => ({
-    mint: a.asset,
-    label: a.symbol ?? a.name ?? a.asset.slice(0, 6),
-    grade: a.grade,
-    valueUsd: a.marketCap.usd,
-  }));
-  const maxCount = Math.max(1, ...GRADES.map((g) => t.byGrade[g]));
+  const qamcTotal = snapshot.assets.reduce((s, a) => s + (a.qamcUsd ?? 0), 0);
+  const sphere: SpherePoint[] = snapshot.assets.map((a) => ({ mint: a.asset, label: a.symbol ?? a.name ?? a.asset.slice(0, 6), grade: a.grade, valueUsd: a.marketCap.usd }));
+  const logos = [...tokens].filter((a) => a.cg?.imageUrl).sort((a, b) => (b.marketCap.usd ?? 0) - (a.marketCap.usd ?? 0)).slice(0, 24);
+  const multisigAsset = tokens.filter((a) => a.grade === "A").sort((a, b) => (b.marketCap.usd ?? 0) - (a.marketCap.usd ?? 0)).find((a) => firstSquads(a));
+  const ms = multisigAsset ? firstSquads(multisigAsset) : null;
+  const xstocks = tokens.filter((a) => a.sources.includes("xstock"));
+  const totalByBand = (["good", "watch", "bad", "nr"] as Band[]).map((b) => [b, GRADES.filter((g) => band(g) === b).reduce((s, g) => s + t.byGrade[g], 0)] as const);
 
   return (
-    <div className="space-y-28">
+    <div className="space-y-32">
       {/* ── hero ─────────────────────────────────────────── */}
-      <section className="grid items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">
-        <div className="flex flex-col justify-center py-4">
-          <div>
-            <p className="eyebrow rise">
-              <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-accent align-middle" />
-              Solana · post-quantum exposure index · {snapshot.generatedAt.slice(0, 10)}
-            </p>
-            <h1 className="display mt-8">
-              <Money usd={t.valueAtRiskUsd} className="rise block text-[clamp(4.5rem,11.5vw,11.5rem)] tabular-nums tracking-[-0.06em]" />
-              <span className="mt-2 block text-[clamp(2.4rem,5.4vw,5.2rem)] leading-[0.95]">
-                <Kinetic parts={[{ text: "answers to keys with", className: "italic text-muted" }, { text: "no quantum backup.", className: "text-accent" }]} />
-              </span>
-            </h1>
-          </div>
-          <p className="rise mt-10 max-w-lg text-lg leading-relaxed text-muted" style={{ animationDelay: "700ms" }}>
-            Every Solana asset is controlled by someone&apos;s keys. We trace who, count how many keys it takes, and check whether those keys
-            have a post-quantum backup.
-          </p>
+      <section className="relative -mt-14 pt-20 text-center">
+        <div className="glow" />
+        <div className="gridlines" />
+        <p className="badge rise mx-auto">
+          <span className="badge-dot">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Live
+          </span>
+          Mainnet snapshot · {t.assets} Solana assets · {new Date(snapshot.generatedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+        </p>
+        <h1 className="display mx-auto mt-8 max-w-5xl text-[clamp(2.8rem,7vw,6.2rem)]">
+          <Money usd={t.valueAtRiskUsd} className="rise text-gradient inline-block pb-2 tabular-nums" />{" "}
+          <Kinetic parts={[{ text: "of Solana answers to keys with no quantum backup." }]} start={2} />
+        </h1>
+        <p className="rise mx-auto mt-6 max-w-2xl text-lg text-muted" style={{ animationDelay: "650ms" }}>
+          We trace who can mint, freeze or rewrite every major Solana asset, count the keys an attacker needs, and check whether those keys
+          have a post-quantum backup.
+        </p>
+        <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "800ms" }}>
+          <a href="#index" className="btn-primary">
+            Explore the index <span aria-hidden>↓</span>
+          </a>
+          <Link href="/wallet" className="btn-ghost">
+            Check a wallet
+          </Link>
         </div>
 
-        <div className="espresso relative overflow-hidden rounded-[2rem] p-5 shadow-[0_40px_80px_-40px_#2b1e15]">
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#b7a895]">
-            <span>Exposure sphere · {sphere.length} assets</span>
-            <span>drag · hover · click</span>
+        {/* product shot: the live dashboard, unfolding as it scrolls in */}
+        <div className="unfold mx-auto mt-16 max-w-[1120px]">
+          <div className="ring-glow rounded-[28px] bg-[#0f0c0a] p-2 shadow-[0_60px_120px_-40px_#ff7a2f40]">
+            <div className="rounded-[22px] border border-line bg-panel text-left">
+              <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3a312a]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3a312a]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3a312a]" />
+                <span className="ml-3 rounded-full bg-panel2 px-3 py-1 font-mono text-[11px] text-faint">q-grade / exposure</span>
+                <span className="ml-auto text-xs text-faint">drag the sphere · click a point</span>
+              </div>
+              <div className="grid gap-0 lg:grid-cols-[1.25fr_1fr]">
+                <div className="relative border-b border-line p-3 lg:border-b-0 lg:border-r">
+                  <ExposureSphere points={sphere} className="h-[clamp(360px,40vw,500px)]" />
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pb-1 text-[11px] text-muted">
+                    {(["good", "watch", "bad", "nr"] as Band[]).map((b) => (
+                      <span key={b} className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full" style={{ background: BAND_COLOR[b] }} />
+                        {BAND_LABEL[b]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-baseline justify-between">
+                    <p className="text-sm font-medium">Largest values at risk</p>
+                    <p className="text-xs text-faint">sorted by value at risk</p>
+                  </div>
+                  <ul className="mt-4 space-y-1">
+                    {ranked.slice(0, 7).map((a) => (
+                      <li key={a.asset}>
+                        <Link href={`/asset/${a.asset}`} className="group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white/[0.03]">
+                          <TokenLogo src={a.cg?.imageUrl} symbol={a.symbol} size={30} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold group-hover:text-accent">{a.symbol}</span>
+                            <span className="block truncate text-xs text-muted">{a.name}</span>
+                          </span>
+                          <GradeBadge grade={a.grade} size="sm" />
+                          <Money usd={a.valueAtRiskUsd} className="w-20 text-right font-mono text-sm tabular-nums" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 rounded-2xl bg-panel2 p-4">
+                    <div className="flex items-baseline justify-between text-xs text-muted">
+                      <span>Share of exposed value at risk</span>
+                      <span className="font-mono text-fg">{share === null ? "NR" : `${share.toFixed(1)}%`}</span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#2b241e]">
+                      <div className="grow h-full rounded-full bg-gradient-to-r from-amber to-accent" style={{ width: `${share ?? 0}%` }} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <ExposureSphere points={sphere} className="h-[clamp(400px,46vw,580px)]" />
-          <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[10px] text-[#b7a895]">
-            {(["good", "watch", "bad", "nr"] as Band[]).map((b) => (
-              <span key={b} className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full" style={{ background: BAND_COLOR_DARK[b] }} />
-                {BAND_LABEL[b]}
-              </span>
+        </div>
+      </section>
+
+      {/* ── logo strip ───────────────────────────────────── */}
+      <section className="-mt-12 text-center">
+        <p className="text-sm text-muted">Rated this week: stablecoins, liquid staking, tokenized stocks and the long tail</p>
+        <div className="marquee mt-6 overflow-hidden">
+          <div className="marquee-track flex w-max items-center gap-10">
+            {[...logos, ...logos].map((a, i) => (
+              <Link key={`${a.asset}-${i}`} href={`/asset/${a.asset}`} tabIndex={i >= logos.length ? -1 : 0} className="flex items-center gap-2.5 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0">
+                <TokenLogo src={a.cg?.imageUrl} symbol={a.symbol} size={28} />
+                <span className="display text-xl tracking-[-0.03em]">{a.symbol}</span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── bento stats ──────────────────────────────────── */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="panel reveal rounded-[1.75rem] p-6">
-          <p className="eyebrow">Exposed value</p>
-          <p className="display mt-6 text-6xl tabular-nums">
-            <Money usd={t.exposedValueUsd} />
-          </p>
-          <p className="mt-3 text-sm text-muted">market value that answers to the keys we traced</p>
-        </div>
-        <div className="panel reveal rounded-[1.75rem] p-6">
-          <p className="eyebrow">Share at risk</p>
-          <p className="display mt-6 text-6xl tabular-nums">{share === null ? "NR" : `${share.toFixed(1)}%`}</p>
-          <div className="mt-4 h-2 overflow-hidden rounded-full bg-panel2">
-            <div className="grow h-full rounded-full bg-bad" style={{ width: `${share ?? 0}%` }} />
+      {/* ── stats row ────────────────────────────────────── */}
+      <section className="grid divide-line overflow-hidden rounded-[28px] border border-line sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
+        {[
+          ["Exposed value", <Money key="e" usd={t.exposedValueUsd} />, "market value behind the keys we traced"],
+          ["Quantum-adjusted (QAMC)", <Money key="q" usd={qamcTotal} />, "stress test, not a price"],
+          ["Assets rated", `${t.rated}/${t.assets}`, `${t.assets - t.rated} NR, never guessed`],
+          ["Protection target", <Countdown key="c" deadline={snapshot.deadline} />, "31 March 2027"],
+        ].map(([k, v, note], i) => (
+          <div key={String(k)} className={`reveal bg-panel/60 p-7 ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}>
+            <p className="eyebrow">{k}</p>
+            <p className={`display mt-4 tabular-nums ${i === 3 ? "text-2xl tracking-[-0.02em] text-amber" : "text-5xl"}`}>{v}</p>
+            <p className="mt-3 text-xs text-faint">{note}</p>
           </div>
-        </div>
-        <div className="panel reveal rounded-[1.75rem] p-6">
-          <p className="eyebrow">Assets rated</p>
-          <p className="display mt-6 text-6xl tabular-nums">
-            {t.rated}
-            <span className="text-3xl text-faint"> / {t.assets}</span>
-          </p>
-          <p className="mt-3 text-sm text-muted">the rest are NR: never guessed</p>
-        </div>
-        <div className="reveal relative overflow-hidden rounded-[1.75rem] bg-accent p-6 text-cream">
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-cream/80">Protection target · 31.03.2027</p>
-          <p className="mt-6 font-mono text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-tight">
-            <Countdown deadline={snapshot.deadline} />
-          </p>
-          <p className="mt-3 text-sm text-cream/85">Holders get backup keys. Authority keys are not covered: that gap is this index.</p>
-          <span className="display pointer-events-none absolute -bottom-10 -right-2 text-[10rem] italic text-cream/10">Q</span>
-        </div>
+        ))}
       </section>
 
-      {/* ── ticker ───────────────────────────────────────── */}
-      <section className="marquee -mx-6 overflow-hidden border-y border-line py-6" aria-label="Largest values at quantum risk">
-        <div className="marquee-track flex w-max gap-14 whitespace-nowrap">
-          {[...ranked, ...ranked].map((a, i) => (
-            <Link key={`${a.asset}-${i}`} href={`/asset/${a.asset}`} className="group flex items-baseline gap-3" tabIndex={i >= ranked.length ? -1 : 0}>
-              <span className="font-mono text-xs font-bold" style={{ color: BAND_COLOR[band(a.grade)] }}>
-                {a.grade}
-              </span>
-              <span className="display text-5xl transition-colors group-hover:text-accent">{a.symbol}</span>
-              <Money usd={a.valueAtRiskUsd} className="font-mono text-sm text-muted" />
-              <span className="text-faint">✳</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ── grade ladder ─────────────────────────────────── */}
-      <section className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-        <div className="reveal">
-          <p className="eyebrow">The ladder</p>
-          <h2 className="display mt-5 text-[clamp(3rem,5.5vw,5.5rem)]">
-            Nine grades. <span className="display-soft italic text-accent">The worst power wins.</span>
+      {/* ── bento: how a grade is built ──────────────────── */}
+      <section>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="badge mx-auto">
+            <span className="badge-dot">Method</span> worst power wins
+          </p>
+          <h2 className="display mt-6 text-[clamp(2.4rem,5vw,4.4rem)]">
+            One grade. <span className="text-gradient">Every key behind it.</span>
           </h2>
-          <p className="mt-6 max-w-md text-lg text-muted">
-            AAA means nobody can change the asset. D means one key, recently moved, can rewrite it. NR means part of the chain could not be
-            resolved, and it is never guessed.
-          </p>
-          <Link href="/method" className="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-5 py-2.5 text-sm text-cream transition-transform hover:-translate-y-0.5">
-            Read the method <span aria-hidden>→</span>
+          <p className="mt-5 text-lg text-muted">Each rating follows the chain of control onchain, from the token to the last signer.</p>
+        </div>
+
+        <div className="mt-14 grid gap-4 lg:grid-cols-6">
+          {/* keys to compromise */}
+          <Tilt className="reveal rounded-[28px] lg:col-span-3">
+            <div className="panel h-full rounded-[28px] p-7">
+              <p className="eyebrow">Keys to compromise</p>
+              <h3 className="display mt-3 text-3xl">How many keys would an attacker need?</h3>
+              {multisigAsset && ms ? (
+                <div className="mt-8">
+                  <div className="flex items-center gap-3">
+                    <TokenLogo src={multisigAsset.cg?.imageUrl} symbol={multisigAsset.symbol} size={36} />
+                    <div>
+                      <p className="font-semibold">{multisigAsset.symbol}</p>
+                      <p className="text-xs text-muted">
+                        Squads {ms.threshold}-of-{ms.members?.length} {ms.timeLockSeconds ? `· ${ms.timeLockSeconds}s time lock` : "· no time lock"}
+                      </p>
+                    </div>
+                    <GradeBadge grade={multisigAsset.grade} />
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-2" role="img" aria-label={`${ms.threshold} of ${ms.members?.length} keys must sign`}>
+                    {(ms.members ?? []).map((m, i) => (
+                      <span
+                        key={`${m.address}-${i}`}
+                        className={`grid h-11 w-11 place-items-center rounded-xl border font-mono text-[10px] ${i < (ms.threshold ?? 0) ? "border-accent/60 bg-accent/15 text-[#ffb27a]" : "border-line bg-panel2 text-faint"}`}
+                        title={m.address ?? undefined}
+                      >
+                        {(m.address ?? "").slice(0, 3)}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm text-muted">
+                    Highlighted: the {ms.threshold} signatures needed. That makes its keys-to-compromise <span className="font-mono text-fg">{multisigAsset.ktc}</span>.
+                  </p>
+                </div>
+              ) : (
+                <p className="mt-6 text-sm text-muted">No multisig-held asset in this snapshot.</p>
+              )}
+            </div>
+          </Tilt>
+
+          {/* ladder */}
+          <div className="panel reveal rounded-[28px] p-7 lg:col-span-3">
+            <p className="eyebrow">The ladder</p>
+            <h3 className="display mt-3 text-3xl">Nine grades, AAA to D</h3>
+            <div className="mt-6 flex h-3 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={totalByBand.map(([b, n]) => `${BAND_LABEL[b]} ${n}`).join(", ")}>
+              {totalByBand.map(([b, n]) => (
+                <div key={b} className="grow h-full" style={{ flexGrow: n, background: BAND_COLOR[b] }} />
+              ))}
+            </div>
+            <div className="mt-6 grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+              {GRADES.map((g) => (
+                <div key={g} className="flex items-center justify-between rounded-xl bg-panel2 px-3 py-2">
+                  <span className="font-mono font-semibold" style={{ color: BAND_COLOR[band(g)] }}>
+                    {g}
+                  </span>
+                  <span className="font-mono tabular-nums text-muted">{t.byGrade[g]}</span>
+                </div>
+              ))}
+            </div>
+            <Link href="/method" className="mt-6 inline-block text-sm text-accent hover:underline">
+              Read the method →
+            </Link>
+          </div>
+
+          {/* QAMC */}
+          <div className="panel reveal rounded-[28px] p-7 lg:col-span-2">
+            <p className="eyebrow">QAMC</p>
+            <h3 className="display mt-3 text-2xl">Quantum-adjusted market cap</h3>
+            <div className="mt-6 space-y-3 text-sm">
+              {[
+                ["Exposed", t.exposedValueUsd, "#d9cbb8"],
+                ["QAMC", qamcTotal, "#ffb547"],
+              ].map(([k, v, c]) => (
+                <div key={String(k)}>
+                  <div className="flex justify-between text-xs text-muted">
+                    <span>{k}</span>
+                    <Money usd={v as number} className="font-mono text-fg" />
+                  </div>
+                  <div className="mt-1.5 h-2 rounded-full bg-panel2">
+                    <div className="grow h-full rounded-full" style={{ width: `${((v as number) / (t.exposedValueUsd || 1)) * 100}%`, background: c as string }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs text-faint">A stress test, not a price: value left if every key without a backup were broken.</p>
+          </div>
+
+          {/* tokenized stocks */}
+          <div className="panel reveal rounded-[28px] p-7 lg:col-span-2">
+            <p className="eyebrow">Tokenized stocks</p>
+            <h3 className="display mt-3 text-2xl">{xstocks.length} xStocks tracked</h3>
+            <div className="mt-6 flex -space-x-2">
+              {xstocks
+                .filter((a) => a.cg?.imageUrl)
+                .slice(0, 9)
+                .map((a) => (
+                  <TokenLogo key={a.asset} src={a.cg?.imageUrl} symbol={a.symbol} size={38} className="ring-2 ring-panel" />
+                ))}
+            </div>
+            <p className="mt-5 text-sm text-muted">
+              All share one program-controlled authority whose program could not be identified from recent history, so they stay{" "}
+              <span className="text-nr">NR</span>: never guessed.
+            </p>
+          </div>
+
+          {/* PQ backup */}
+          <Link href="/register" className="group reveal relative overflow-hidden rounded-[28px] border border-accent/30 bg-gradient-to-br from-[#2a1609] via-[#1a110b] to-[#120d0a] p-7 lg:col-span-2">
+            <p className="eyebrow !text-[#ffb27a]">Devnet prototype</p>
+            <h3 className="display mt-3 text-2xl">Register a post-quantum backup key</h3>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["ML-DSA-44", "Falcon-512", "SLH-DSA-128s"].map((s) => (
+                <span key={s} className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] text-[#ffb27a]">
+                  {s}
+                </span>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-muted">Keys are generated in your browser. Only a 32-byte commitment goes onchain.</p>
+            <span className="mt-5 inline-block text-sm text-fg transition-transform group-hover:translate-x-1">Open →</span>
           </Link>
         </div>
-        <div className="panel reveal rounded-[2rem] p-6" role="table" aria-label="Assets and value per grade">
-          {GRADES.map((g) => {
-            const n = t.byGrade[g];
-            const c = BAND_COLOR[band(g)];
-            return (
-              <div key={g} role="row" className="group grid grid-cols-[5rem_1fr_6.5rem_7rem] items-center gap-4 border-b border-line/70 py-2.5 last:border-0">
-                <span role="cell" className="display text-5xl transition-[font-variation-settings] duration-500 group-hover:[font-variation-settings:'SOFT'_100,'WONK'_1,'opsz'_144]" style={{ color: c }}>
-                  {g}
-                </span>
-                <div role="cell" className="h-3 overflow-hidden rounded-full bg-panel2">
-                  <div className="grow h-full rounded-full" style={{ width: `${(n / maxCount) * 100}%`, background: c }} />
-                </div>
-                <span role="cell" className="text-right font-mono text-sm tabular-nums">
-                  {n} <span className="text-faint">{n === 1 ? "asset" : "assets"}</span>
-                </span>
-                <span role="cell" className="text-right font-mono text-sm tabular-nums text-muted">
-                  {n === 0 ? "—" : t.valueByGrade[g] > 0 ? <Money usd={t.valueByGrade[g]} /> : <span className="text-faint">unpriced</span>}
-                </span>
-              </div>
-            );
-          })}
-        </div>
       </section>
 
-      {/* ── largest exposures ────────────────────────────── */}
-      <section>
+      {/* ── full index ───────────────────────────────────── */}
+      <section id="index" className="scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="display text-[clamp(2.6rem,5vw,4.8rem)]">
-            Largest values <span className="italic text-muted">at quantum risk</span>
-          </h2>
-          <p className="eyebrow">tilt the cards ↯</p>
+          <div>
+            <p className="badge">
+              <span className="badge-dot">Index</span> {t.assets} assets
+            </p>
+            <h2 className="display mt-5 text-[clamp(2.2rem,4.5vw,4rem)]">Every asset, every key.</h2>
+          </div>
+          <p className="max-w-sm text-sm text-muted">Prices and 7-day sparklines from CoinGecko. Grades from Solana RPC. Click any row for its chain of control.</p>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {ranked.slice(0, 3).map((a, i) => (
-            <Tilt key={a.asset} className="reveal rounded-[2rem]">
-              <Link href={`/asset/${a.asset}`} className={`block rounded-[2rem] p-7 ${i === 0 ? "espresso" : "panel"}`}>
-                <div className="flex items-start justify-between">
-                  <span className={`display text-7xl ${i === 0 ? "text-[#6f5f50]" : "text-faint"}`}>{String(i + 1).padStart(2, "0")}</span>
-                  <GradeBadge grade={a.grade} dark={i === 0} />
-                </div>
-                <p className="display lift mt-10 text-7xl">{a.symbol}</p>
-                <p className={`mt-1 truncate text-sm ${i === 0 ? "text-[#b7a895]" : "text-muted"}`}>{a.name}</p>
-                <p className="display mt-10 text-5xl tabular-nums" style={{ color: i === 0 ? BAND_COLOR_DARK.bad : BAND_COLOR.bad }}>
-                  <Money usd={a.valueAtRiskUsd} />
-                </p>
-                <p className={`mt-2 font-mono text-xs ${i === 0 ? "text-[#b7a895]" : "text-muted"}`}>
-                  of <Money usd={a.marketCap.usd} /> {a.marketCap.basis ? BASIS[a.marketCap.basis] : ""} · KtC {ktcLabel(a.ktc)} ·{" "}
-                  {a.worstPower ? POWER_LABEL[a.worstPower] : "—"}
-                </p>
-              </Link>
-            </Tilt>
-          ))}
-        </div>
-
-        <div className="panel reveal mt-6 overflow-x-auto rounded-[2rem] px-6 py-2">
-          <table className="w-full text-sm">
-            <thead className="eyebrow text-left">
-              <tr>
-                <th className="py-4 font-normal">#</th>
-                <th className="font-normal">Asset</th>
-                <th className="font-normal">Grade</th>
-                <th className="font-normal">KtC</th>
-                <th className="font-normal">Worst power</th>
-                <th className="text-right font-normal">Exposed</th>
-                <th className="text-right font-normal">At risk</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ranked.slice(3).map((a, i) => (
-                <tr key={a.asset} className="group border-t border-line/70 transition-colors hover:bg-panel2/60">
-                  <td className="py-3 font-mono text-faint">{String(i + 4).padStart(2, "0")}</td>
-                  <td>
-                    <Link href={`/asset/${a.asset}`} className="flex items-baseline gap-3">
-                      <span className="display text-2xl transition-colors group-hover:text-accent">{a.symbol ?? "—"}</span>
-                      <span className="hidden truncate text-xs text-muted sm:inline">{a.name}</span>
-                    </Link>
-                  </td>
-                  <td>
-                    <GradeBadge grade={a.grade} size="sm" />
-                  </td>
-                  <td className="font-mono">{ktcLabel(a.ktc)}</td>
-                  <td className="text-xs text-muted">{a.worstPower ? POWER_LABEL[a.worstPower] : "—"}</td>
-                  <td className="text-right font-mono tabular-nums">
-                    <Money usd={a.marketCap.usd} />
-                    <span className="ml-1 text-[10px] text-faint">{a.marketCap.basis ? BASIS[a.marketCap.basis] : ""}</span>
-                    <Ev id={a.marketCap.evidenceId} />
-                  </td>
-                  <td className="text-right font-mono tabular-nums">
-                    <Money usd={a.valueAtRiskUsd} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-8">
+          <Suspense fallback={<IndexTable rows={snapshot.assets.map(toRow)} />}>
+            <IndexWithMarkets assets={snapshot.assets} />
+          </Suspense>
         </div>
       </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6 font-mono text-[11px] text-faint">
+      {/* ── CTA ──────────────────────────────────────────── */}
+      <section className="relative overflow-hidden rounded-[36px] border border-line px-8 py-20 text-center">
+        <div className="glow !top-0 !h-full" />
+        <h2 className="display mx-auto max-w-3xl text-[clamp(2.4rem,5vw,4.6rem)]">
+          Is your wallet <span className="text-gradient">quantum-ready?</span>
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted">Paste any Solana address. We rate every token it holds and show how much depends on keys with no backup.</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link href="/wallet" className="btn-primary">
+            Check a wallet →
+          </Link>
+          <Link href="/register" className="btn-ghost">
+            Add a PQ backup
+          </Link>
+        </div>
+      </section>
+
+      <section className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6 text-xs text-faint">
         <span>
-          snapshot {new Date(snapshot.generatedAt).toUTCString()} · {t.assets} assets · registry {snapshot.registry}
+          Snapshot {new Date(snapshot.generatedAt).toUTCString()} · registry {snapshot.registry}
         </span>
         <Attribution />
       </section>

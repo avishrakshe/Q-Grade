@@ -345,8 +345,16 @@ export const CoinMarketSchema = z.looseObject({
   fully_diluted_valuation: z.number().nullable().optional(),
   total_volume: z.number().nullable().optional(),
   last_updated: z.string().nullable().optional(),
+  image: z.string().nullable().optional(),
+  price_change_percentage_24h: z.number().nullable().optional(),
+  price_change_percentage_7d_in_currency: z.number().nullable().optional(),
+  sparkline_in_7d: z.looseObject({ price: z.array(z.number().nullable()) }).nullable().optional(),
 });
-export function coinsMarkets(cg: CgClient, opts: { category?: string; ids?: string[]; page?: number; perPage?: number }) {
+/** GET /coins/markets. With sparkline: 7-day hourly prices + 7d change, for the index table. */
+export function coinsMarkets(
+  cg: CgClient,
+  opts: { category?: string; ids?: string[]; page?: number; perPage?: number; sparkline?: boolean },
+) {
   return cg.get(
     "/coins/markets",
     {
@@ -355,6 +363,8 @@ export function coinsMarkets(cg: CgClient, opts: { category?: string; ids?: stri
       ids: opts.ids?.join(","),
       per_page: opts.perPage ?? 250,
       page: opts.page ?? 1,
+      sparkline: opts.sparkline ? true : undefined,
+      price_change_percentage: opts.sparkline ? "7d" : undefined,
     },
     z.array(CoinMarketSchema),
     TTL.price,

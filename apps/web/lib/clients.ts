@@ -17,7 +17,7 @@ import { REGISTRY_PROGRAM_ID, REGISTRY_RPC_URL } from "./cluster";
 const cgCache = new MemoryCache(5000);
 const { url, isPublic } = resolveRpcUrl(process.env);
 const transport = new DedupeTransport(
-  new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 3, heavyPerSecond: 1 } : { perSecond: 25, concurrency: 8 }),
+  new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 3, heavyPerSecond: 1 } : { perSecond: 8, concurrency: 5, heavyPerSecond: 4 }),
 );
 
 /** Evidence from live lookups, kept in memory so /evidence/[id] can show it (bounded). */

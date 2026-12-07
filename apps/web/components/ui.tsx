@@ -7,13 +7,13 @@ export function GradeBadge({ grade, size = "md", dark = false }: { grade: Grade;
   if (size === "hero")
     return (
       <span
-        className="display display-soft block select-none"
+        className="display block select-none"
         aria-label={`grade ${grade}`}
         style={{
           fontSize: grade.length >= 3 ? "clamp(7rem,16vw,15rem)" : "clamp(9rem,22vw,20rem)",
           color: c,
           // stacked extrusion gives the glyph physical depth on paper
-          textShadow: `1px 1px 0 ${c}cc, 2px 2px 0 ${c}99, 3px 3px 0 ${c}77, 4px 4px 0 ${c}55, 6px 6px 0 #2b1e1522, 0 30px 60px #6b4a2f40`,
+          textShadow: `0 1px 0 ${c}aa, 0 2px 0 ${c}77, 0 3px 0 ${c}55, 0 0 40px ${c}55, 0 0 120px ${c}33`,
         }}
       >
         {grade}
