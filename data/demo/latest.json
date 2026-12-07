@@ -1,0 +1,61 @@
+{
+  "cluster": "devnet",
+  "ranAt": "2026-12-07T19:50:05.481Z",
+  "registryProgram": "FBvWi26i3TLjrXRkKGHknSNFGCwhAbZ82GR41hSMZYud",
+  "label": "devnet prototype — not the official Solana program",
+  "mint": "GiHHBxZjRBtwGtTQkdqfz4s849LpJnf4MyTfa8sz1f6W",
+  "multisig": "5bVfDV4eoiHpsXfgtCc9Gqs2j1Cg2wEFgVm3gFBP1Xr6",
+  "vault": "HcPQaujfkaUuVXBWfZotnmWmmhN7JvAZeArxiUDsBK1d",
+  "members": [
+    "H2TjE1tdiRFRhLuoZUviAiGXrCGe8iGQfztV3KbyqtFw",
+    "CMY2fCw3dzKA9Wpyj2vmt8BexBSzQXaUhBVrYxmMBPDn",
+    "FBZ52VVTHxKzMMsH2FciYE3EiVbv7kX9Zpf2EZqdaHPV",
+    "D8YSJRDAD3CtBiXH3RUmM1kS26Y1kNyfhAwfoKzSRifz",
+    "4nJhtjQ8SnxNPrN5WYE6tJ3T4HG9zjEToHVvugeDjPW6"
+  ],
+  "stages": [
+    {
+      "stage": "B",
+      "expected": "B",
+      "grade": "B",
+      "ktc": 1,
+      "note": "Mint authority is a single key.",
+      "txs": []
+    },
+    {
+      "stage": "A",
+      "expected": "A",
+      "grade": "A",
+      "ktc": 3,
+      "note": "Mint authority is a 3-of-5 Squads vault with no time lock and no PQ backups.",
+      "txs": [
+        "5Rc1DADKo9UAbrRcr6AmUPPykLonP8HBwWwpfnisM5GhXt12ZEEtfueN712wiT1TBPeXdjy5rLikjr2ZWXkdUX3C",
+        "5WtG9uTGg7sFQwPDi9xrP7hUjr8wXFbM9H43CSUKtY9G9xCVJBxzWQs8NjBXKFEK8rcsGNSM22Ef6TMV5LABM2Sa",
+        "2B7BdLPre82jVyKcM6XNdaKwUqRkeN2wtpzvispeoFoc6kcfaizuz3TKXvwc8sMXRkHzCQr21cuaxdUgyB3dDzrJ",
+        "44uTWEL2vaZTL9M4D9d12YfHVr8pcUVLHYyZG7uVKh3FrHA2qsMT9mM3atqoshiXz867uFwwWJfHPCyW7k4ikHDd",
+        "2mKbxTap7QWrcCXZ9NGE5NdMPkExgNog7sTJFa5xrU28q252c6huWwage3jTCoasgFyuxy3msraNxGb5EFbeTbCY",
+        "63tdbJhuy6zYdQGrnLCHUG6RbVDS3mJx8LccS4fQEiUY6DKV6PuPEyrU478Dbjj8efTmbvErKvDnUEQdeSV818LC",
+        "XSQit5jpCRJwekx4rEENL9NxESSikJCTZHAZjbJ5E6EiTAowZp3ZL9GMafSkFuKNjwxsW3fanNQp3VcAmTd2kSc",
+        "4UuhnxeP8tX59AfFK579ZcqfMfwRcEvkNAYenXpmz5dh3WgrZLXLwLcKwAoExVekFsHc8CQw9Dzo9xKku6VLwF3u"
+      ]
+    },
+    {
+      "stage": "AA",
+      "expected": "AA",
+      "grade": "AA",
+      "ktc": 3,
+      "note": "5-minute time lock, and 3 of 5 members (= threshold) have registered ML-DSA-44 + Falcon-512 backups.",
+      "txs": [
+        "3iwK5ch8sKTTeTwajVigyEVxwruJhjrbWqF69B7Sr1X3x818ZmZZj8raiTnMPQ2Tp6QCjk5D7z5khqvVDxqR8oho",
+        "4LMaT69Q8SFAkwtfSWzL6di74q44TqHU7itqzdHQ67ejHYgraKNX9raL4W3EmMgPDQjxPFMFkqG9sDXMpxEnSLnR",
+        "4BRHMb7JJosoZNwXbPeuTo74BEAVkvjPw8iFCg14mK31mhhwyGXbDAKCn8fRwF7iHEw1T9FsdCwdFHLLSyeh3BYj",
+        "s8W6Tb6aWTtZuonx7vUzDkbLWCksXbYQevhjwshEZ1cULBfqBzvyw2z6jhMEzZ58UNxtcfHtvnikPVoenJBJhtk",
+        "pALiaxKZyc7AyLKGa2KTK3Lrc5QgeZw12Toz4PzcLTJqHWNirmSchtwGWGUYGvn3aS9jV8GnUj6m6t8zv4X2j38",
+        "528obBgxoSkNoURU6KVEV9bGf7NTX7iWyyZXzyxttFHKSMW6BUka1jSsaTGdAxJndEZUucJuxCCCUVoVqUzNeFWA",
+        "3Mod2GDPnKGmgxNAVh58XvoUG7hZwvk3BCvQeXhWdkCSun1BR1VyC5o6KngnQ7LE7eYdabiVErNJs3BYEN3F3J38",
+        "wrLU4KEH7QM9Y8wUfHckBQkMRa3c3L8dFLXhn72pMd4p78C3uQWWcccF44dSaL3kBfnsh9MWSUvLFF5NzWDmD93",
+        "9wZSgZ834vzk6dCCsuFHvXxk9E5zFTW9wKiycSKvHTAMHKRsJhSCT4pCw5dzg4QNjgA3oFCoyefjmAgme81kUuP"
+      ]
+    }
+  ]
+}

@@ -65,8 +65,13 @@ Built with Anchor 1.0 (tests run in LiteSVM):
 ```bash
 cd programs/backup_registry
 anchor build && cargo test -p backup_registry
-anchor deploy --provider.cluster devnet --provider.wallet ../../.keys/devnet-payer.json
+# devnet/testnet only accept new deploys in SBPF v3 (SIMD-0500): rebuild for v3 and deploy with Solana CLI ≥ 4.3
+cargo-build-sbf --arch v3 --tools-version v1.57
+solana program deploy target/deploy/backup_registry.so --program-id target/deploy/backup_registry-keypair.json \
+  -k ../../.keys/devnet-payer.json --url devnet
 ```
+
+Deployed: [`FBvWi26i3TLjrXRkKGHknSNFGCwhAbZ82GR41hSMZYud`](https://explorer.solana.com/address/FBvWi26i3TLjrXRkKGHknSNFGCwhAbZ82GR41hSMZYud?cluster=devnet) on devnet. Its upgrade authority is a single throwaway devnet key, so by Q-Grade's own rules it would grade as single-key: it is a prototype.
 
 Set `NEXT_PUBLIC_REGISTRY_PROGRAM_ID` if you deploy under a different id. `NEXT_PUBLIC_SOLANA_CLUSTER=testnet` switches registry, demo and explorer links to testnet.
 

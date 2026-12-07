@@ -130,11 +130,10 @@ txA.push(await setAuthority(conn, payer, mint, payer, AuthorityType.MintTokens, 
 // Approve-and-execute helper: proposal at `index`, three member approvals, then `execute`.
 async function approve3(index: bigint) {
   const out: string[] = [];
-  out.push(
-    await confirm(
-      await multisig.rpc.proposalCreate({ connection: conn, feePayer: payer, creator: members[0]!, rentPayer: payer, multisigPda, transactionIndex: index }),
-    ),
-  );
+  // Build the instruction directly: @sqds/multisig 2.1.4's rpc.proposalCreate drops `rentPayer`, so rent would
+  // fall back to the (unfunded) member key.
+  const create = multisig.instructions.proposalCreate({ multisigPda, creator: members[0]!.publicKey, rentPayer: payer.publicKey, transactionIndex: index });
+  out.push(await sendAndConfirmTransaction(conn, new Transaction().add(create), [payer, members[0]!], { commitment: "confirmed" }));
   for (const m of members.slice(0, 3))
     out.push(await confirm(await multisig.rpc.proposalApprove({ connection: conn, feePayer: payer, member: m, multisigPda, transactionIndex: index })));
   return out;
