@@ -233,8 +233,8 @@ export class SolanaReader {
     return { accounts, evidenceId: this.record("getProgramAccounts", params, r) };
   }
 
-  async getSignatures(address: string, limit: number): Promise<{ sigs: SignatureInfo[]; evidenceId: EvidenceId }> {
-    const params = [address, { limit, commitment: "confirmed" }];
+  async getSignatures(address: string, limit: number, before?: string): Promise<{ sigs: SignatureInfo[]; evidenceId: EvidenceId }> {
+    const params = [address, before ? { limit, before, commitment: "confirmed" } : { limit, commitment: "confirmed" }];
     const r = (await this.transport.call("getSignaturesForAddress", params)) as SignatureInfo[];
     return { sigs: r, evidenceId: this.record("getSignaturesForAddress", params, r) };
   }
