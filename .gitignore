@@ -29,3 +29,5 @@ Thumbs.db
 # local keypairs (devnet payer, program deploy keys)
 .keys/
 programs/**/target/deploy/*-keypair.json
+.vercel
+.env*

@@ -1,0 +1,13 @@
+# Vercel uploads the working tree and does NOT read .gitignore. Keep secrets and build junk out.
+.env
+.env.*
+!.env.example
+.keys
+**/*keypair*.json
+data/cache
+programs
+**/target
+**/.next
+**/node_modules
+.github
+*.log
