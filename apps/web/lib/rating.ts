@@ -48,4 +48,4 @@ export async function ratingSummary(mint: string): Promise<RatingSummary | { err
 }
 
 export const appUrl = (req?: Request) =>
-  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || (req ? new URL(req.url).origin : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/$/, "") || (req ? new URL(req.url).origin : "http://localhost:3000");

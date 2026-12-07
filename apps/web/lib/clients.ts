@@ -30,7 +30,7 @@ export function clients(): { cg: CgClient; reader: SolanaReader; evidence: Evide
   if (liveEvidence.size > 50_000) liveEvidence = new EvidenceStore();
   const evidence = liveEvidence;
   return {
-    cg: new CgClient({ apiKey: requireCgKey(process.env), baseUrl: process.env.COINGECKO_BASE_URL, evidence, cache: cgCache }),
+    cg: new CgClient({ apiKey: requireCgKey(process.env), baseUrl: process.env.COINGECKO_BASE_URL?.trim() || undefined, evidence, cache: cgCache }),
     reader: new SolanaReader(transport, evidence),
     evidence,
   };
