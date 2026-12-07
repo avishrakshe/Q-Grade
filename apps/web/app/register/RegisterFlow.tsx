@@ -124,7 +124,7 @@ export function RegisterFlow() {
             {existing === null && " · no backup registered yet"}
           </p>
         ) : (
-          <button onClick={connect} className="mt-2 rounded-md bg-accent px-4 py-2 font-medium text-bg">
+          <button onClick={connect} className="mt-2 rounded-full bg-accent px-5 py-2.5 font-medium text-cream shadow-[0_10px_24px_-12px_#c8551f] transition-transform hover:-translate-y-0.5">
             Connect wallet
           </button>
         )}
@@ -154,7 +154,7 @@ export function RegisterFlow() {
           disabled={!owner}
           placeholder="Passphrase for the encrypted backup file (min 12 characters)"
           aria-label="Backup passphrase"
-          className="mt-3 w-full rounded-md border border-line bg-bg px-3 py-2 outline-none focus:border-accent"
+          className="mt-3 w-full rounded-full border border-line bg-panel px-4 py-2.5 outline-none focus:border-accent"
         />
         <button
           onClick={generate}
@@ -179,7 +179,7 @@ export function RegisterFlow() {
             <button
               disabled={!gen || step === "sending"}
               onClick={() => gen && owner && send(registerIx(owner, gen.commitment, gen.mask, REGISTRY_PROGRAM_ID))}
-              className="rounded-md bg-accent px-4 py-2 font-medium text-bg disabled:opacity-40"
+              className="rounded-full bg-accent px-5 py-2.5 font-medium text-cream shadow-[0_10px_24px_-12px_#c8551f] transition-transform hover:-translate-y-0.5 disabled:opacity-40"
             >
               {step === "sending" ? "Waiting for wallet…" : "Register"}
             </button>
@@ -187,7 +187,7 @@ export function RegisterFlow() {
             <button
               disabled={!gen || step === "sending"}
               onClick={() => gen && owner && send(updateIx(owner, gen.commitment, gen.mask, REGISTRY_PROGRAM_ID))}
-              className="rounded-md bg-accent px-4 py-2 font-medium text-bg disabled:opacity-40"
+              className="rounded-full bg-accent px-5 py-2.5 font-medium text-cream shadow-[0_10px_24px_-12px_#c8551f] transition-transform hover:-translate-y-0.5 disabled:opacity-40"
             >
               Rotate (update commitment)
             </button>

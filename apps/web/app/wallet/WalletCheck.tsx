@@ -37,9 +37,9 @@ export function WalletCheck({ initial }: { initial?: string }) {
           onChange={(e) => setAddr(e.target.value)}
           placeholder="Solana wallet address"
           aria-label="Solana wallet address"
-          className="min-w-0 flex-1 rounded-md border border-line bg-bg px-3 py-2 font-mono text-sm outline-none focus:border-accent"
+          className="min-w-0 flex-1 rounded-full border border-line bg-panel px-4 py-2.5 font-mono text-sm outline-none focus:border-accent"
         />
-        <button disabled={state.loading} className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg disabled:opacity-50">
+        <button disabled={state.loading} className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-cream shadow-[0_10px_24px_-12px_#c8551f] transition-transform hover:-translate-y-0.5 disabled:opacity-50">
           {state.loading ? "Checking…" : "Check"}
         </button>
       </form>

@@ -62,7 +62,7 @@ async function AssetView({ mint }: { mint: string }) {
         </Tilt>
         <div className="min-w-0">
           <p className="eyebrow">{a.assetType === "program" ? "Program" : "Token"} · Q-Grade</p>
-          <h1 className="display mt-3 break-words text-[clamp(3.5rem,8vw,7rem)]">
+          <h1 className="display rise mt-3 break-words text-[clamp(3.5rem,8vw,7rem)]">
             {a.symbol ?? (a.assetType === "program" ? a.name ?? "Program" : "Token")}
           </h1>
           {a.symbol && a.name && <p className="display mt-2 text-3xl italic text-muted">{a.name}</p>}

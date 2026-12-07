@@ -13,8 +13,8 @@ export default function DexPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="display text-[clamp(3.5rem,7vw,6.5rem)]">DEX programs</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted">
+        <h1 className="display rise text-[clamp(3.5rem,7vw,6.5rem)]">DEX programs</h1>
+        <p className="mt-5 max-w-3xl text-base text-muted">
           Whoever holds a DEX program&apos;s upgrade authority can replace the code that custodies every pool on it. Liquidity is the sum of
           reserves over the CoinGecko pools we sampled for each dex, so it is a lower bound.
         </p>

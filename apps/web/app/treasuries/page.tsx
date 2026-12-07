@@ -22,8 +22,8 @@ export default function TreasuriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="display text-[clamp(3.5rem,7vw,6.5rem)]">Public companies holding SOL</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted">
+        <h1 className="display rise text-[clamp(3.5rem,7vw,6.5rem)]">Public companies holding SOL</h1>
+        <p className="mt-5 max-w-3xl text-base text-muted">
           SOL itself has no mint, freeze or upgrade authority (grade <GradeBadge grade="AAA" size="sm" />). What these holdings depend on is
           the custody keys of each company or its custodian, which are not visible onchain. Under Solana&apos;s post-quantum plan, those
           holders need backup keys before 31 March 2027.

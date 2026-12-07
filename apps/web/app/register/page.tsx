@@ -7,8 +7,8 @@ export default function RegisterPage() {
     <div className="max-w-3xl space-y-6">
       <div>
         <p className="inline-block rounded border border-watch/60 px-2 py-0.5 text-xs text-watch">{PROTOTYPE_LABEL}</p>
-        <h1 className="display mt-4 text-[clamp(3rem,6vw,5.5rem)]">Register a post-quantum backup key</h1>
-        <p className="mt-1 text-sm text-muted">
+        <h1 className="display rise mt-4 text-[clamp(3rem,6vw,5.5rem)]">Register a post-quantum backup key</h1>
+        <p className="mt-5 text-base text-muted">
           Generate post-quantum keys in this browser, download them encrypted, and record a 32-byte commitment to the public keys onchain.
           Private keys never leave this page and are never sent to any server.
         </p>

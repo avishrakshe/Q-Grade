@@ -18,7 +18,7 @@ export default function SectorsPage() {
   if (!snapshot) return <Card>No snapshot yet.</Card>;
   return (
     <div className="space-y-6">
-      <h1 className="display text-[clamp(3.5rem,7vw,6.5rem)]">Sectors</h1>
+      <h1 className="display rise text-[clamp(3.5rem,7vw,6.5rem)]">Sectors</h1>
       <div className="grid gap-6 md:grid-cols-2">
         {SECTORS.map((s) => {
           const list = snapshot!.assets.filter(s.match);
@@ -28,7 +28,7 @@ export default function SectorsPage() {
           const counts = GRADES.map((g) => [g, list.filter((a) => a.grade === g).length] as const).filter(([, n]) => n > 0);
           const top = [...list].sort((a, b) => (b.valueAtRiskUsd ?? 0) - (a.valueAtRiskUsd ?? 0)).slice(0, 5);
           return (
-            <Card key={s.id}>
+            <Card key={s.id} className="reveal">
               <h2 className="display text-3xl">{s.name}</h2>
               <p className="text-xs text-muted">{s.blurb}</p>
               <p className="mt-3 text-sm">

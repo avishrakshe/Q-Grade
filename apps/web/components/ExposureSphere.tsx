@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import type { Grade } from "@q-grade/core";
-import { BAND_COLOR, band, compactUsd } from "@/lib/format";
+import { BAND_COLOR_DARK as BAND_COLOR, band, compactUsd } from "@/lib/format";
 
 export interface SpherePoint {
   mint: string;
@@ -288,21 +288,21 @@ export function ExposureSphere({ points, className = "" }: { points: SpherePoint
           {g}
         </div>
       ))}
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-widest text-nr">
+      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-widest text-[#9b9082]">
         OUTER RING · NOT RESOLVED
       </div>
       {hover && (
         <div
-          className="pointer-events-none absolute z-10 rounded-md border border-line bg-panel2/95 px-3 py-2 text-xs shadow-xl backdrop-blur"
+          className="pointer-events-none absolute z-10 rounded-lg border border-white/10 bg-[#2a1f18]/95 px-3 py-2 text-xs text-cream shadow-xl backdrop-blur"
           style={{ left: hover.x + 14, top: hover.y + 14 }}
         >
           <div className="flex items-center gap-2">
             <span className="font-mono font-bold" style={{ color: BAND_COLOR[band(hover.p.grade)] }}>
               {hover.p.grade}
             </span>
-            <span className="font-medium text-fg">{hover.p.label}</span>
+            <span className="font-medium text-cream">{hover.p.label}</span>
           </div>
-          <div className="mt-0.5 text-muted">exposed {compactUsd(hover.p.valueUsd)} · click to open</div>
+          <div className="mt-0.5 text-[#b7a895]">exposed {compactUsd(hover.p.valueUsd)} · click to open</div>
         </div>
       )}
     </div>

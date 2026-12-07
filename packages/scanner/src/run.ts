@@ -51,7 +51,7 @@ const client = new CgClient({
 const { url, isPublic } = resolveRpcUrl(process.env);
 const transport = new DedupeTransport(
   new DiskRpcTransport(
-    new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 3, heavyPerSecond: 1 } : { perSecond: 25, concurrency: 8 }),
+    new HttpTransport(url, isPublic ? { perSecond: 4, concurrency: 3, heavyPerSecond: 1 } : { perSecond: 8, concurrency: 5, heavyPerSecond: 4 }),
     join(root, "data", "cache", "rpc"),
   ),
 );

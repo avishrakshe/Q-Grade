@@ -15,7 +15,7 @@ const GRADES: [string, string][] = [
 export default function Method() {
   return (
     <article className="max-w-3xl space-y-6 text-sm leading-relaxed">
-      <h1 className="display text-[clamp(3.5rem,7vw,6.5rem)]">Rating method</h1>
+      <h1 className="display rise text-[clamp(3.5rem,7vw,6.5rem)]">Rating method</h1>
       <p className="text-muted">
         Q-Grade asks three questions about each Solana asset: who can move, mint, freeze or rewrite it; how many keys an attacker would
         need (keys to compromise, KtC); and whether those keys have a registered post-quantum backup.

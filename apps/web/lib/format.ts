@@ -40,8 +40,10 @@ export function band(g: Grade): Band {
   if (g === "NR") return "nr";
   return "bad";
 }
-/** verdigris / brass / cinnabar + neutral stone for NR; validated on #100e0b (see globals.css) */
-export const BAND_COLOR: Record<Band, string> = { good: "#3cae9a", watch: "#c4962f", bad: "#e85a71", nr: "#8c8475" };
+/** on warm paper #f4eee3: lagoon / ochre / rose + neutral stone for NR (validated, see globals.css) */
+export const BAND_COLOR: Record<Band, string> = { good: "#0081a0", watch: "#b07a12", bad: "#d4475f", nr: "#8a7d70" };
+/** on the espresso instrument panel #1f1611 (validated) */
+export const BAND_COLOR_DARK: Record<Band, string> = { good: "#3cae9a", watch: "#c4962f", bad: "#e85a71", nr: "#9b9082" };
 export const BAND_LABEL: Record<Band, string> = { good: "multisig ≥ 3 keys or no powers", watch: "2 keys or freeze-only", bad: "a single key", nr: "not resolved" };
 
 export const POWER_LABEL: Record<string, string> = {
