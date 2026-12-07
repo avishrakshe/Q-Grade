@@ -40,8 +40,9 @@ export function band(g: Grade): Band {
   if (g === "NR") return "nr";
   return "bad";
 }
-/** validated for the dark surface (dataviz validator: all checks pass) */
-export const BAND_COLOR: Record<Band, string> = { good: "#2fa8a0", watch: "#b8941f", bad: "#e0457b", nr: "#7d8590" };
+/** verdigris / brass / cinnabar + neutral stone for NR; validated on #100e0b (see globals.css) */
+export const BAND_COLOR: Record<Band, string> = { good: "#3cae9a", watch: "#c4962f", bad: "#e85a71", nr: "#8c8475" };
+export const BAND_LABEL: Record<Band, string> = { good: "multisig ≥ 3 keys or no powers", watch: "2 keys or freeze-only", bad: "a single key", nr: "not resolved" };
 
 export const POWER_LABEL: Record<string, string> = {
   permanent_delegate: "Permanent delegate",

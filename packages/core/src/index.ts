@@ -8,7 +8,7 @@ export * from "./limiter";
 export * from "./config";
 export * from "./cg/client";
 export * as cg from "./cg/endpoints";
-export { toNum, marketCapOf, stripNetwork, solanaMintsByCoinId } from "./cg/endpoints";
+export { toNum, marketCapOf, stripNetwork, solanaMintsByCoinId, FDV_MAX_LIQUIDITY_MULTIPLE } from "./cg/endpoints";
 export * from "./solana/rpc";
 export * from "./solana/mint";
 export * from "./solana/program";

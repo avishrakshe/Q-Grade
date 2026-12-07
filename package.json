@@ -17,7 +17,8 @@
     "grade": "tsx scripts/grade.ts",
     "fixtures:record": "tsx scripts/record-fixtures.ts",
     "scan": "tsx packages/scanner/src/run.ts",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "reapply": "tsx scripts/reapply-rules.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

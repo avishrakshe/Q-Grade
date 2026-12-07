@@ -1,30 +1,115 @@
 @import "tailwindcss";
 
+/*
+  Q-Grade — "instrument for the quantum transition"
+  lamp-black paper, bone ink, sodium-vapour signal; grades in verdigris / brass / cinnabar / stone.
+  Grade hues validated (dataviz validator, dark, surface #100e0b): lightness, chroma, normal-vision ΔE pass;
+  CVD verdigris↔cinnabar ΔE 6.3 is covered by secondary encoding (text labels everywhere, latitude on the sphere).
+*/
 :root {
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-bg: #0d1117;
-  --color-panel: #121821;
-  --color-panel2: #1a2230;
-  --color-line: #263041;
-  --color-fg: #e6edf3;
-  --color-muted: #8b96a5;
-  --color-accent: #6cb6ff;
-  --color-good: #2fa8a0;
-  --color-watch: #b8941f;
-  --color-bad: #e0457b;
+  --color-bg: #100e0b;
+  --color-panel: #17140f;
+  --color-panel2: #211c15;
+  --color-line: #2f281f;
+  --color-fg: #f1e9da;
+  --color-muted: #a89e8c;
+  --color-faint: #6f675a;
+  --color-accent: #ff6b2c;
+  --color-good: #3cae9a;
+  --color-watch: #c4962f;
+  --color-bad: #e85a71;
+  --color-nr: #8c8475;
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jet-mono);
+  --font-serif: var(--font-instrument);
 }
 
-body {
+html {
   background: var(--color-bg);
+}
+body {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, #ff6b2c14, transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, #3cae9a0d, transparent 60%),
+    var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+::selection {
+  background: #ff6b2c;
+  color: #100e0b;
+}
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* film grain over everything (pure CSS, no image request) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* editorial display type */
+.display {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+.eyebrow {
+  font-family: var(--font-jet-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* 3D tilt: --rx/--ry set by <Tilt> from the pointer */
+.tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
+.tilt-glare {
+  background: radial-gradient(500px circle at var(--gx, 50%) var(--gy, 50%), #f1e9da14, transparent 45%);
+}
+.lift { transform: translateZ(40px); }
+
+/* hairline panels with a warm top light */
+.panel {
+  background: linear-gradient(180deg, #1c1813, #15120e);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 #f1e9da0d, 0 30px 60px -30px #000c;
+}
+
+/* ticker */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { animation: marquee 60s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* rise-in */
+.rise { animation: rise 0.9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .marquee-track, .rise { animation: none; }
+  .tilt { transform: none !important; }
 }

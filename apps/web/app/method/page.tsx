@@ -15,14 +15,14 @@ const GRADES: [string, string][] = [
 export default function Method() {
   return (
     <article className="max-w-3xl space-y-6 text-sm leading-relaxed">
-      <h1 className="text-2xl font-semibold">Rating method</h1>
+      <h1 className="display text-[clamp(3.5rem,7vw,6.5rem)]">Rating method</h1>
       <p className="text-muted">
         Q-Grade asks three questions about each Solana asset: who can move, mint, freeze or rewrite it; how many keys an attacker would
         need (keys to compromise, KtC); and whether those keys have a registered post-quantum backup.
       </p>
 
       <Card>
-        <h2 className="font-semibold">Powers and weights</h2>
+        <h2 className="display text-3xl">Powers and weights</h2>
         <table className="mt-2 w-full">
           <thead className="text-left text-xs text-muted">
             <tr>
@@ -49,7 +49,7 @@ export default function Method() {
       </Card>
 
       <Card>
-        <h2 className="font-semibold">Keys to compromise</h2>
+        <h2 className="display text-3xl">Keys to compromise</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>Single key (on-curve address): 1</li>
           <li>SPL Token native multisig or Squads (v3/v4) multisig, m-of-n: the sum of the m cheapest members (each member resolved in turn)</li>
@@ -60,7 +60,7 @@ export default function Method() {
       </Card>
 
       <Card>
-        <h2 className="font-semibold">Grades: the worst power wins</h2>
+        <h2 className="display text-3xl">Grades: the worst power wins</h2>
         <table className="mt-2 w-full">
           <tbody>
             {GRADES.map(([g, d]) => (
@@ -76,7 +76,7 @@ export default function Method() {
       </Card>
 
       <Card>
-        <h2 className="font-semibold">Quantum-Adjusted Market Cap (stress test, not a price)</h2>
+        <h2 className="display text-3xl">Quantum-Adjusted Market Cap (stress test, not a price)</h2>
         <p className="mt-2 font-mono">QAMC = exposed value × Π (1 − w × u)</p>
         <p className="mt-1 text-muted">u = 1 when the power is unprotected, else 0. Value at quantum risk = exposed value − QAMC.</p>
         <p className="mt-2 text-muted">
@@ -86,7 +86,7 @@ export default function Method() {
       </Card>
 
       <Card>
-        <h2 className="font-semibold">Data sources</h2>
+        <h2 className="display text-3xl">Data sources</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>CoinGecko Pro API: universe (megafilter, categories, coins list), prices, market caps, token info and authority flags (cross-checked against RPC), treasuries, FX</li>
           <li>Solana mainnet RPC: mint accounts and Token-2022 extensions, BPF upgradeable loader programdata, SPL multisig and Squads accounts, transaction history</li>
@@ -96,7 +96,7 @@ export default function Method() {
       </Card>
 
       <Card>
-        <h2 className="font-semibold">Known limits</h2>
+        <h2 className="display text-3xl">Known limits</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>Custodial and MPC keys look like a single key onchain; their internal controls are not visible.</li>
           <li>PDA signers are inferred and labelled as such.</li>

@@ -2,13 +2,28 @@ import Link from "next/link";
 import type { AuthorityNode, Grade } from "@q-grade/core";
 import { BAND_COLOR, KIND_LABEL, band, explorer, ktcLabel, short } from "@/lib/format";
 
-export function GradeBadge({ grade, size = "md" }: { grade: Grade; size?: "sm" | "md" | "xl" }) {
+export function GradeBadge({ grade, size = "md" }: { grade: Grade; size?: "sm" | "md" | "xl" | "hero" }) {
   const c = BAND_COLOR[band(grade)];
-  const sz = size === "xl" ? "text-5xl px-5 py-3" : size === "sm" ? "text-xs px-1.5 py-0.5" : "text-sm px-2 py-0.5";
+  if (size === "hero")
+    return (
+      <span
+        className="display block select-none"
+        aria-label={`grade ${grade}`}
+        style={{
+          fontSize: grade.length >= 3 ? "clamp(7rem,16vw,15rem)" : "clamp(9rem,22vw,20rem)",
+          color: c,
+          // stacked shadows give the glyph physical depth
+          textShadow: `0 1px 0 ${c}aa, 0 2px 0 ${c}88, 0 3px 0 ${c}66, 0 4px 0 ${c}44, 0 24px 60px ${c}55`,
+        }}
+      >
+        {grade}
+      </span>
+    );
+  const sz = size === "xl" ? "text-5xl px-5 py-3" : size === "sm" ? "text-[11px] px-1.5 py-0.5" : "text-sm px-2 py-0.5";
   return (
     <span
-      className={`inline-block rounded-md font-mono font-bold tracking-wide ${sz}`}
-      style={{ color: c, background: `${c}1f`, boxShadow: `inset 0 0 0 1px ${c}66` }}
+      className={`inline-block rounded-[4px] font-mono font-bold tracking-wider ${sz}`}
+      style={{ color: c, background: `${c}1a`, boxShadow: `inset 0 0 0 1px ${c}55` }}
       aria-label={`grade ${grade}`}
     >
       {grade}
@@ -24,7 +39,7 @@ export function Ev({ id }: { id?: string | null }) {
       href={`/evidence/${id}`}
       prefetch={false}
       title="Source: open evidence record"
-      className="ml-1 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-line align-super text-[8px] text-muted hover:border-accent hover:text-accent"
+      className="ml-1 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-faint align-super font-mono text-[8px] text-muted transition-colors hover:border-accent hover:bg-accent hover:text-bg"
     >
       i
     </Link>
@@ -53,7 +68,7 @@ export function Attribution() {
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-line bg-panel p-5 ${className}`}>{children}</section>;
+  return <section className={`panel rounded-2xl p-6 ${className}`}>{children}</section>;
 }
 
 /** token → authority → program → upgrade authority → multisig → member keys */

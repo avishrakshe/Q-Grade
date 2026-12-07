@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { AssetRating, MintInfo, Power, SnapshotAsset } from "@q-grade/core";
 import { Money } from "@/components/Currency";
 import { PowerTable } from "@/components/PowerTable";
+import { Tilt } from "@/components/Tilt";
 import { Addr, Attribution, Card, Ev, GradeBadge } from "@/components/ui";
 import { getAsset, snapshot } from "@/lib/data";
 import { POWER_LABEL, ktcLabel } from "@/lib/format";
@@ -53,19 +54,24 @@ async function AssetView({ mint }: { mint: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start gap-6">
-        <GradeBadge grade={a.grade} size="xl" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-semibold">
-            {a.symbol ?? (a.assetType === "program" ? a.name ?? "Program" : "Token")}{" "}
-            <span className="text-base font-normal text-muted">{a.symbol ? a.name : ""}</span>
+      <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr_auto]">
+        <Tilt max={14} className="rounded-3xl">
+          <div className="panel flex min-w-[18rem] items-center justify-center rounded-3xl px-10 pb-4 pt-8">
+            <GradeBadge grade={a.grade} size="hero" />
+          </div>
+        </Tilt>
+        <div className="min-w-0">
+          <p className="eyebrow">{a.assetType === "program" ? "Program" : "Token"} · Q-Grade</p>
+          <h1 className="display mt-3 break-words text-[clamp(3.5rem,8vw,7rem)]">
+            {a.symbol ?? (a.assetType === "program" ? a.name ?? "Program" : "Token")}
           </h1>
-          <p className="mt-1 text-sm">
+          {a.symbol && a.name && <p className="display mt-2 text-3xl italic text-muted">{a.name}</p>}
+          <p className="mt-4 text-sm">
             <Addr a={mint} n={8} /> · {a.assetType === "program" ? "program" : token?.is2022 ? "Token-2022" : "SPL Token"} ·{" "}
             <span className="text-muted">{source === "snapshot" ? `snapshot ${snapshot?.generatedAt.slice(0, 10)}` : "live lookup"}</span>
           </p>
-          <p className="mt-3 text-sm text-muted">
-            Keys to compromise: <span className="font-mono text-fg">{ktcLabel(a.ktc)}</span>
+          <p className="mt-3 text-lg text-muted">
+            Keys to compromise <span className="display ml-1 text-4xl text-fg">{ktcLabel(a.ktc)}</span>
             {a.worstPower && (
               <>
                 {" "}
@@ -87,21 +93,21 @@ async function AssetView({ mint }: { mint: string }) {
             <p className="text-xs text-muted">
               Exposed value {a.marketCap.basis === "solana_supply" ? "(Solana supply × price)" : a.marketCap.basis === "fdv" ? "(FDV)" : "(market cap)"}
             </p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums">
+            <p className="display mt-3 text-6xl tabular-nums">
               <Money usd={a.marketCap.usd} />
               <Ev id={a.marketCap.evidenceId} />
             </p>
           </Card>
           <Card>
             <p className="text-xs text-muted">Quantum-adjusted (QAMC, stress test)</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums">
+            <p className="display mt-3 text-6xl tabular-nums">
               <Money usd={a.qamcUsd} />
             </p>
             {share !== null && <p className="text-xs text-muted">{share.toFixed(0)}% of exposed value</p>}
           </Card>
           <Card>
             <p className="text-xs text-muted">Value at quantum risk</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-bad">
+            <p className="display mt-3 text-6xl tabular-nums text-bad">
               <Money usd={a.valueAtRiskUsd} />
             </p>
           </Card>
@@ -120,13 +126,13 @@ async function AssetView({ mint }: { mint: string }) {
       )}
 
       <Card>
-        <h2 className="mb-3 font-semibold">Powers and chain of control</h2>
+        <h2 className="display mb-6 text-5xl">Powers and chain of control</h2>
         <PowerTable powers={a.powers as Power[]} />
       </Card>
 
       {token && (
         <Card>
-          <h2 className="font-semibold">Mint</h2>
+          <h2 className="display text-5xl">Mint</h2>
           <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
             <dt className="text-muted">Token program</dt>
             <dd>
