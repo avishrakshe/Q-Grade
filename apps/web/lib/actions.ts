@@ -1,8 +1,15 @@
 // Solana Actions (Blinks) helpers — spec: https://solana.com/developers/docs/tools/actions
+// Ratings read mainnet, so the actions advertise mainnet (the linked actions are external links: nothing is signed).
+export const ACTION_VERSION = "2.4";
+export const BLOCKCHAIN_IDS = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
+
 export const ACTIONS_CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization, Content-Encoding, Accept-Encoding",
+  "Access-Control-Expose-Headers": "X-Action-Version, X-Blockchain-Ids",
+  "X-Action-Version": ACTION_VERSION,
+  "X-Blockchain-Ids": BLOCKCHAIN_IDS,
   "Content-Type": "application/json",
 };
 

@@ -4,12 +4,14 @@ import type { AssetRating, MintInfo, Power, SnapshotAsset } from "@q-grade/core"
 import { Money } from "@/components/Currency";
 import { PowerTable } from "@/components/PowerTable";
 import { PriceChart } from "@/components/PriceChart";
+import { ShareBlink } from "@/components/ShareBlink";
 import { TokenLogo } from "@/components/TokenLogo";
 import { Tilt } from "@/components/Tilt";
 import { Addr, Attribution, Card, Ev, GradeBadge } from "@/components/ui";
 import { getAsset, snapshot } from "@/lib/data";
 import { POWER_LABEL, ktcLabel } from "@/lib/format";
 import { liveRating } from "@/lib/live";
+import { appUrl } from "@/lib/rating";
 import { chartFor } from "@/lib/market";
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -53,7 +55,8 @@ async function AssetView({ mint }: { mint: string }) {
   }
   const token = a.token ?? a.mintInfo ?? null;
   const share = a.marketCap.usd && a.qamcUsd !== null ? (a.qamcUsd / a.marketCap.usd) * 100 : null;
-  const blink = `https://dial.to/?action=solana-action:${encodeURIComponent(`${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/api/actions/grade?mint=${mint}`)}`;
+  const shareUrl = `${appUrl()}/asset/${mint}`;
+  const shareText = `${a.symbol ?? "This asset"} has Q-Grade ${a.grade} (keys to compromise: ${ktcLabel(a.ktc)}).`;
 
   return (
     <div className="space-y-6">
@@ -86,11 +89,7 @@ async function AssetView({ mint }: { mint: string }) {
             )}
           </p>
         </div>
-        <div className="flex gap-2">
-          <a href={blink} target="_blank" rel="noreferrer" className="btn-ghost">
-            Share as Blink
-          </a>
-        </div>
+        <ShareBlink url={shareUrl} text={shareText} />
       </div>
 
       {a.assetType === "token" && (
