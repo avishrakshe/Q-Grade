@@ -16,7 +16,9 @@ Solana's post-quantum plan gives holders backup keys. The authority keys behind 
 |---|---|---|
 | Rating engine | `packages/core` | CoinGecko Pro client, Solana resolvers (mints, Token-2022 extensions, upgradeable loader, SPL multisig, Squads v3/v4, PDA signer inference, 30-day authority history), grading, QAMC, wallet check, evidence store |
 | Scanner | `packages/scanner` | Builds the universe from CoinGecko (stablecoins, xStocks, onchain pools by volume, DEX programs), rates it, writes `data/snapshots/*.json` + an evidence file |
-| Web app | `apps/web` | Next.js 16: overview, asset pages with chain of control, sectors, DEXs, treasuries, wallet check, method, evidence viewer, share images, Blinks |
+| Exposure report | `packages/core/src/report.ts` | Seven factors per token (authority, value at risk, holder keys, concentration, migration path, PQ backup, liquidity), each with its raw value and evidence ids; tested on recorded responses for wSOL, USDC, JUP, BONK and a fresh pool |
+| Web app | `apps/web` | Next.js 16: overview, asset pages with exposure report + chain of control, new launches graded live, sectors by CoinGecko category, weekly readiness report, DEXs, treasuries, wallet check, method, evidence viewer, share images, embeds, Blinks |
+| Public API | `apps/web/app/api/v1` | `GET /api/v1/report/<mint>`, `GET /api/v1/wallet/<address>` (CORS, JSON). Used by the Q-Shield mobile app so no API key ships in an APK |
 | Backup registry | `programs/backup_registry` | Anchor 1.0 program on devnet: `register` / `update` / `close` a 32-byte commitment to post-quantum public keys at PDA `["backup", owner]` |
 | PQ keys | `packages/core/src/pq.ts` | Falcon-512, ML-DSA-44 (FIPS 204), SLH-DSA-SHA2-128s (FIPS 205) via `@noble/post-quantum`, generated in the browser; AES-256-GCM encrypted backup file |
 | Demo | `scripts/demo.ts` | B → A → AA on devnet with the same engine |
@@ -40,6 +42,31 @@ The worst power wins.
 Weights: permanent delegate 1.0, upgrade 1.0, mint 0.6, freeze 0.4. `QAMC = exposed value × Π(1 − w·u)`, with u = 1 for a power without a PQ backup.
 
 **Exposed value** is CoinGecko's market cap, except when it counts other chains (e.g. USDC): then Solana supply × price. Without a market cap, FDV is used and labelled — unless it is more than 1000× the token's onchain liquidity, in which case it is reported as unknown.
+
+## How the CoinGecko API is used
+
+All calls go through a server-side client (`packages/core/src/cg`) with the Pro key header, a response cache and an evidence record per response. The key is never sent to the browser.
+
+| Endpoint | Used for |
+|---|---|
+| `/onchain/pools/megafilter` | the long-tail universe (pools by 24h volume) and `/launches` (newest pools, `pool_created_at_desc`) |
+| `/onchain/networks/solana/tokens/{addr}/info` | token security: CoinGecko's mint/freeze authority flags (cross-checked against RPC), GeckoTerminal score, holder count, top-10 share, honeypot flag, categories |
+| `/onchain/networks/solana/tokens/{addr}/top_holders` | top 40 holders, split into keypair (on-curve) vs program-owned (off-curve) addresses |
+| `/onchain/networks/solana/tokens/{addr}/pools` | liquidity context on every token page |
+| `/onchain/networks/solana/tokens/multi/{addrs}` | names, logos, market caps for live-graded tokens and wallet holdings |
+| `/onchain/simple/networks/solana/token_price/{addrs}` | wallet holding prices |
+| `/coins/markets` (incl. `category=`) | prices, 7-day sparklines, and sector membership (stablecoins, Solana memes, DeFi, liquid staking, RWA, tokenized stocks, AI, DePIN) |
+| `/coins/categories`, `/coins/list?include_platform=true`, `/coins/{id}` | building the universe and mapping coins to Solana mints |
+| `/coins/{id}/market_chart` | price history on asset pages |
+| `/companies/public_treasury/solana` | treasuries page |
+| `/simple/price` | USD→INR rate for the currency switch |
+| `/onchain/categories`, `/onchain/categories/{id}/pools` | onchain category pools while building the universe |
+
+Attribution ("Data provided by CoinGecko") appears on every page and in every API response that shows CoinGecko data.
+
+## How Solana is used
+
+Mainnet RPC (read-only): mint accounts and Token-2022 extensions, BPF upgradeable loader program data, SPL multisig and Squads v3/v4 accounts, signatures and transactions (30-day authority history, PDA signer inference), wallet token accounts. Devnet: the Anchor backup registry (`register` / `update` / `close`), written from the browser (injected wallet) and from the Q-Shield app (Mobile Wallet Adapter). Holder keys are classified with the Ed25519 on-curve test (`PublicKey.isOnCurve`).
 
 ## No invented numbers
 
