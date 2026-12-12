@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Money } from "@/components/Currency";
 import { TokenLogo } from "@/components/TokenLogo";
@@ -15,6 +16,8 @@ function age(iso: string | null, now: number) {
 }
 
 async function Feed() {
+  // graded live at request time (cached for minutes), never during the build
+  await connection();
   const { launches, fetchedAt, error } = await latestLaunches();
   if (!launches.length) return <Card>CoinGecko megafilter returned no launches right now (NR){error ? `: ${error.slice(0, 140)}` : ""}.</Card>;
   const now = Date.parse(fetchedAt);

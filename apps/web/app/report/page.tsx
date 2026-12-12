@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import type { SnapshotAsset } from "@q-grade/core";
 import { Countdown } from "@/components/Countdown";
@@ -36,6 +37,7 @@ function isoWeek(d: Date) {
 const singleKeyPowers = (a: SnapshotAsset) => a.powers.filter((p) => p.authority.kind === "wallet");
 
 async function LaunchLine() {
+  await connection();
   const { launches } = await latestLaunches();
   if (!launches.length) return <span className="text-nr">NR</span>;
   const live = launches.filter((l) => l.singleKeyMint).length;

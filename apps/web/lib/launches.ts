@@ -26,6 +26,8 @@ export interface Launch {
 }
 
 const LIMIT = 24;
+/** a token the RPC can't resolve in time is left out of the feed rather than holding the page */
+const RATE_TIMEOUT_MS = 12_000;
 
 export async function latestLaunches(): Promise<{ launches: Launch[]; fetchedAt: string; error?: string }> {
   "use cache";
@@ -68,7 +70,10 @@ export async function latestLaunches(): Promise<{ launches: Launch[]; fetchedAt:
           const mint = stripNetwork(p.relationships!.base_token!.data!.id)!;
           const td = tokens.get(mint);
           const meta = tokenMeta.get(mint);
-          const r = await rateToken(deps, mint, marketCapOf(td?.data, td?.evidenceId ?? null)).catch(() => null);
+          const r = await Promise.race([
+            rateToken(deps, mint, marketCapOf(td?.data, td?.evidenceId ?? null)).catch(() => null),
+            new Promise<null>((res) => setTimeout(() => res(null), RATE_TIMEOUT_MS)),
+          ]);
           if (!r) return null;
           const kind = (t: PowerType) => r.powers.find((x) => x.type === t)?.authority.kind ?? "none";
           const launch: Launch = {
