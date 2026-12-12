@@ -19,7 +19,7 @@ async function Feed() {
   // graded live at request time (cached for minutes), never during the build
   await connection();
   const { launches, fetchedAt, error } = await latestLaunches();
-  if (!launches.length) return <Card>CoinGecko megafilter returned no launches right now (NR){error ? `: ${error.slice(0, 140)}` : ""}.</Card>;
+  if (!launches.length) return <Card>No new launches could be graded right now (NR){error ? `: ${error.slice(0, 140)}` : ""}. Try again in a minute.</Card>;
   const now = Date.parse(fetchedAt);
   const live = launches.filter((l) => l.singleKeyMint).length;
   const freeze = launches.filter((l) => l.freezeHolder === "wallet").length;

@@ -101,8 +101,11 @@ export async function latestLaunches(): Promise<{ launches: Launch[]; fetchedAt:
       );
       for (const x of rated) if (x) launches.push(x);
     }
-    return { launches, fetchedAt };
+    // don't keep an empty feed for minutes if every live rating failed
+    if (!launches.length) cacheLife("seconds");
+    return { launches, fetchedAt, error: launches.length ? undefined : `none of ${picked.length} new tokens could be graded from Solana RPC in time` };
   } catch (e) {
+    cacheLife("seconds");
     return { launches: [], fetchedAt, error: e instanceof Error ? e.message : String(e) };
   }
 }
