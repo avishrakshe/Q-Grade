@@ -18,8 +18,9 @@ export const metadata: Metadata = {
 
 const NAV = [
   ["/#index", "Index"],
+  ["/report", "Report"],
+  ["/launches", "Launches"],
   ["/sectors", "Sectors"],
-  ["/dex", "DEXs"],
   ["/treasuries", "Treasuries"],
   ["/wallet", "Wallet"],
   ["/method", "Method"],

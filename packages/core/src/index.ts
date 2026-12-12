@@ -21,4 +21,5 @@ export * from "./rating/powers";
 export * from "./registry/client";
 export * from "./snapshot";
 export * from "./registry/devnet";
+export * from "./report";
 export { checkWallet, atRiskShare, NATIVE_SOL, type WalletHolding, type WalletReport, type WalletDeps } from "./wallet";

@@ -36,6 +36,7 @@ export const PoolSchema = z.looseObject({
     reserve_in_usd: numStr,
     volume_usd: z.looseObject({ h24: numStr }).optional(),
     pool_created_at: z.string().nullable().optional(),
+    price_change_percentage: z.looseObject({ h24: numStr }).nullable().optional(),
   }),
   relationships: z
     .looseObject({ base_token: relId.optional(), quote_token: relId.optional(), dex: relId.optional() })
@@ -70,7 +71,8 @@ export type MegafilterSort =
   | "reserve_in_usd_desc"
   | "h24_tx_count_desc"
   | "fdv_usd_desc"
-  | "h24_trending";
+  | "h24_trending"
+  | "pool_created_at_desc";
 
 /** GET /onchain/pools/megafilter (Analyst+). 20 pools/page. `dexes` only valid with a single network. */
 export function megafilterSolana(
@@ -125,6 +127,8 @@ export const TokenInfoSchema = z.looseObject({
       coingecko_coin_id: z.string().nullable().optional(),
       gt_score: z.number().nullable().optional(),
       gt_verified: z.boolean().nullable().optional(),
+      is_honeypot: z.union([z.string(), z.boolean()]).nullable().optional(),
+      developer_holding_percentage: numStr,
       categories: z.array(z.string()).nullable().optional(),
       gt_category_ids: z.array(z.string()).nullable().optional(),
       holders: z
@@ -296,15 +300,21 @@ export async function tokenPrice(
   addresses: string[],
 ): Promise<Map<string, { usd: number | null; evidenceId: string }>> {
   const out = new Map<string, { usd: number | null; evidenceId: string }>();
-  for (const b of chunk([...new Set(addresses)], TOKEN_PRICE_MAX)) {
-    const r = await cg.get(
-      `/onchain/simple/networks/${NET}/token_price/${b.join(",")}`,
-      { include_market_cap: true, mcap_fdv_fallback: false, include_total_reserve_in_usd: true },
-      TokenPriceSchema,
-      TTL.price,
+  const batches = chunk([...new Set(addresses)], TOKEN_PRICE_MAX);
+  // a few batches in flight at once: big wallets hold hundreds of mints
+  for (let i = 0; i < batches.length; i += 4) {
+    const results = await Promise.all(
+      batches.slice(i, i + 4).map((b) =>
+        cg.get(
+          `/onchain/simple/networks/${NET}/token_price/${b.join(",")}`,
+          { include_market_cap: true, mcap_fdv_fallback: false, include_total_reserve_in_usd: true },
+          TokenPriceSchema,
+          TTL.price,
+        ),
+      ),
     );
-    for (const [addr, p] of Object.entries(r.data.data.attributes.token_prices))
-      out.set(addr, { usd: toNum(p), evidenceId: r.evidenceId });
+    for (const r of results)
+      for (const [addr, p] of Object.entries(r.data.data.attributes.token_prices)) out.set(addr, { usd: toNum(p), evidenceId: r.evidenceId });
   }
   return out;
 }

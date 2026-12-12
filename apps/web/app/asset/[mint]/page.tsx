@@ -13,6 +13,9 @@ import { POWER_LABEL, ktcLabel } from "@/lib/format";
 import { liveRating } from "@/lib/live";
 import { appUrl } from "@/lib/rating";
 import { chartFor } from "@/lib/market";
+import { reportFor } from "@/lib/report";
+import { ReportView } from "@/components/ReportView";
+import { notFound } from "next/navigation";
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
@@ -40,7 +43,7 @@ type View = (AssetRating | SnapshotAsset) & {
 };
 
 async function AssetView({ mint }: { mint: string }) {
-  if (!BASE58.test(mint)) return <Card>Not a Solana address.</Card>;
+  if (!BASE58.test(mint)) notFound();
   const snap = getAsset(mint);
   let a: View;
   let source: "snapshot" | "live";
@@ -142,6 +145,10 @@ async function AssetView({ mint }: { mint: string }) {
         </Card>
       )}
 
+      <Suspense fallback={<Card>Collecting CoinGecko security, holder and pool data…</Card>}>
+        <Report mint={mint} />
+      </Suspense>
+
       <Card>
         <h2 className="display mb-6 text-4xl">Powers and chain of control</h2>
         <PowerTable powers={a.powers as Power[]} />
@@ -177,6 +184,8 @@ async function AssetView({ mint }: { mint: string }) {
         </Card>
       )}
 
+      <EmbedCard mint={mint} />
+
       <div className="flex items-center justify-between text-xs text-muted">
         <Link href="/method" className="underline decoration-dotted">
           How grades are computed
@@ -184,6 +193,42 @@ async function AssetView({ mint }: { mint: string }) {
         <Attribution />
       </div>
     </div>
+  );
+}
+
+async function Report({ mint }: { mint: string }) {
+  const r = await reportFor(mint);
+  if ("error" in r) return <Card>Exposure report unavailable (NR): {r.error.slice(0, 160)}</Card>;
+  return <ReportView r={r} />;
+}
+
+function EmbedCard({ mint }: { mint: string }) {
+  const base = appUrl();
+  const md = `[![Q-Grade](${base}/badge/${mint})](${base}/asset/${mint})`;
+  const iframe = `<iframe src="${base}/embed/${mint}" width="360" height="200" style="border:0;border-radius:16px" title="Q-Grade"></iframe>`;
+  return (
+    <Card>
+      <div className="flex flex-wrap items-start justify-between gap-6">
+        <div className="max-w-md">
+          <p className="eyebrow">Embed</p>
+          <h2 className="display mt-2 text-3xl">Put this grade in your post</h2>
+          <p className="mt-2 text-sm text-muted">The badge and card re-render from live data, so the grade in an old article stays current.</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/badge/${mint}`} alt="Q-Grade badge" className="mt-4 h-6" />
+        </div>
+        <div className="min-w-0 flex-1 space-y-3">
+          {[
+            ["Markdown badge", md],
+            ["Live card (iframe)", iframe],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <p className="text-xs text-muted">{k}</p>
+              <pre className="mt-1 overflow-x-auto rounded-xl bg-panel2 p-3 font-mono text-[11px] text-fg/80">{v}</pre>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Card>
   );
 }
 

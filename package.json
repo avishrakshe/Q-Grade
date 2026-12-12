@@ -1,7 +1,7 @@
 {
   "name": "q-grade",
   "private": true,
-  "description": "Q-Grade: post-quantum readiness ratings (AAA–D) for Solana assets",
+  "description": "Q-Grade: post-quantum readiness ratings (AAAâ€“D) for Solana assets",
   "type": "module",
   "engines": {
     "node": ">=20.12"
@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "grade": "tsx scripts/grade.ts",
     "fixtures:record": "tsx scripts/record-fixtures.ts",
+    "fixtures:report": "tsx scripts/record-report-fixtures.ts",
     "scan": "tsx packages/scanner/src/run.ts",
     "demo": "tsx scripts/demo.ts",
     "reapply": "tsx scripts/reapply-rules.ts"

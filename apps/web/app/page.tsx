@@ -82,6 +82,11 @@ export default function Home() {
   const multisigAsset = tokens.filter((a) => a.grade === "A").sort((a, b) => (b.marketCap.usd ?? 0) - (a.marketCap.usd ?? 0)).find((a) => firstSquads(a));
   const ms = multisigAsset ? firstSquads(multisigAsset) : null;
   const xstocks = tokens.filter((a) => a.sources.includes("xstock"));
+  const xsGrades = GRADES.map((g) => [g, xstocks.filter((a) => a.grade === g).length] as const).filter(([, n]) => n > 0);
+  const xsSingleMint = xstocks.filter((a) => a.powers.some((p) => p.type === "mint" && p.authority.kind === "wallet")).length;
+  // tokens where at least one power sits with a bare keypair: one Ed25519 key, no rotation path
+  const singleKey = tokens.filter((a) => a.powers.some((p) => p.authority.kind === "wallet"));
+  const singleKeyValue = singleKey.reduce((s, a) => s + (a.marketCap.usd ?? 0), 0);
   const totalByBand = (["good", "watch", "bad", "nr"] as Band[]).map((b) => [b, GRADES.filter((g) => band(g) === b).reduce((s, g) => s + t.byGrade[g], 0)] as const);
 
   return (
@@ -94,7 +99,7 @@ export default function Home() {
           <span className="badge-dot">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Live
           </span>
-          Mainnet snapshot · {t.assets} Solana assets · {new Date(snapshot.generatedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+          Mainnet snapshot · {t.assets} Solana assets · {new Date(snapshot.generatedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })}
         </p>
         <h1 className="display mx-auto mt-8 max-w-5xl text-[clamp(2.8rem,7vw,6.2rem)]">
           <Money usd={t.valueAtRiskUsd} className="rise text-gradient inline-block pb-2 tabular-nums" />{" "}
@@ -183,6 +188,27 @@ export default function Home() {
                 <span className="display text-xl tracking-[-0.03em]">{a.symbol}</span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── headline: single, non-rotatable keys ─────────── */}
+      <section className="reveal relative overflow-hidden rounded-[32px] border border-bad/25 bg-gradient-to-br from-[#2a0f14] via-[#170d0c] to-[#0f0c0a] p-8 sm:p-12">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="eyebrow !text-bad">One key, no rotation</p>
+            <p className="display mt-4 text-[clamp(2.2rem,5vw,4.4rem)] leading-[0.95]">
+              <Money usd={singleKeyValue} className="tabular-nums text-bad" /> of Solana token value is controlled by single, non-rotatable keys.
+            </p>
+            <p className="mt-5 max-w-2xl text-muted">
+              {singleKey.length} of {tokens.length} rated tokens have a mint, freeze, upgrade or permanent-delegate power held by one plain
+              keypair. On Solana an address is its public key, so these keys are visible today. A smart account or multisig can swap its
+              keys later; a bare keypair cannot.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/report" className="btn-primary">This week&apos;s readiness report →</Link>
+            <Link href="/launches" className="btn-ghost">New launches, graded live</Link>
           </div>
         </div>
       </section>
@@ -314,8 +340,13 @@ export default function Home() {
                 ))}
             </div>
             <p className="mt-5 text-sm text-muted">
-              All share one program-controlled authority whose program could not be identified from recent history, so they stay{" "}
-              <span className="text-nr">NR</span>: never guessed.
+              {xsGrades.map(([g, n]) => `${n} graded ${g}`).join(", ")}.{" "}
+              {xsSingleMint > 0 && (
+                <>
+                  For {xsSingleMint === xstocks.length ? "all of them" : `${xsSingleMint} of them`}, the mint authority is{" "}
+                  <span className="text-bad">a single key</span>.
+                </>
+              )}
             </p>
           </div>
 

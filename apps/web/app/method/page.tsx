@@ -86,6 +86,50 @@ export default function Method() {
       </Card>
 
       <Card>
+        <h2 className="display text-3xl">Quantum Exposure Report: the factors</h2>
+        <p className="mt-2 text-muted">
+          Every token page and <code className="font-mono">/api/v1/report/&lt;mint&gt;</code> explain the grade with seven factors. Each one
+          carries its raw value, the CoinGecko or RPC response it came from, and a level: low exposure, watch, high exposure, or NR when the
+          data is missing (never filled in as zero).
+        </p>
+        <table className="mt-3 w-full">
+          <thead className="text-left text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3">Factor</th>
+              <th className="pr-3">Value</th>
+              <th>Levels</th>
+            </tr>
+          </thead>
+          <tbody className="align-top">
+            {[
+              ["Authority", "Keys to compromise on the worst power (RPC)", "from the grade: AAA–A low · BBB–BB watch · B–D high"],
+              ["Value at risk", "exposed value − QAMC (RPC + CoinGecko market cap)", "0% low · < 40% watch · ≥ 40% high"],
+              ["Holder keys", "share of supply among the top 40 holders that sits at on-curve addresses (CoinGecko top holders; on-curve test with Ed25519)", "< 20% low · 20–50% watch · ≥ 50% high"],
+              ["Concentration", "share held by the top 10 (CoinGecko token info)", "< 40% low · 40–70% watch · ≥ 70% high"],
+              ["Migration path", "can each live authority swap its keys? revoked, multisig, smart account or program vs a bare keypair", "nothing live or all smart accounts: low · multisig or program: watch · any bare keypair: high"],
+              ["PQ backup", "live authorities with enough signers holding a registered backup key", "all low · some watch · none high"],
+              ["Liquidity", "USD reserve and 24h volume of the token's pools (CoinGecko pools)", "context only"],
+            ].map(([a, b, c]) => (
+              <tr key={a} className="border-t border-line">
+                <td className="py-1.5 pr-3">{a}</td>
+                <td className="pr-3 text-muted">{b}</td>
+                <td className="text-muted">{c}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-muted">
+          Liquidity counts only pools whose two sides are the token itself, SOL, USDC or USDT, and whose reported reserve is at most 500× its
+          24h volume. CoinGecko prices a pool&apos;s reserve from both tokens, so a pool paired with a mispriced token can report billions.
+        </p>
+        <p className="mt-2 text-muted">
+          Holder keys: on Solana an address is its public key. An on-curve address has a private key behind it (one Ed25519 key); an
+          off-curve address is a program-derived account with no private key at all. A keypair holder is not &quot;broken&quot;. It is
+          simply the kind of key a future quantum computer would target first.
+        </p>
+      </Card>
+
+      <Card>
         <h2 className="display text-3xl">Data sources</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>CoinGecko Pro API: universe (megafilter, categories, coins list), prices, market caps, token info and authority flags (cross-checked against RPC), treasuries, FX</li>

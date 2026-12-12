@@ -1,0 +1,303 @@
+{
+ "name": "fresh-pool",
+ "mint": "Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+ "note": "base token of the newest megafilter pool at 2026-12-12T18:59:02.664Z",
+ "recordedAt": "2026-12-12T18:59:08.747Z",
+ "rpc": {
+  "getAccountInfo [\"Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9\",{\"commitment\":\"confirmed\",\"encoding\":\"jsonParsed\"}]": {
+   "context": {
+    "slot": 480714562,
+    "apiVersion": "4.5.0-rc.1"
+   },
+   "value": {
+    "data": {
+     "parsed": {
+      "info": {
+       "decimals": 6,
+       "extensions": [
+        {
+         "extension": "metadataPointer",
+         "state": {
+          "authority": null,
+          "metadataAddress": "Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9"
+         }
+        },
+        {
+         "extension": "tokenMetadata",
+         "state": {
+          "additionalMetadata": [],
+          "mint": "Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+          "name": "So Did Jesus",
+          "symbol": "Jesus",
+          "updateAuthority": null,
+          "uri": "https://ipfs.io/ipfs/bafkreibruei5clok6fsupqumfu56jnex5sap2pxqyfx4jd3g5ops6idx4m"
+         }
+        }
+       ],
+       "freezeAuthority": null,
+       "isInitialized": true,
+       "mintAuthority": null,
+       "supply": "1000000000000000"
+      },
+      "type": "mint"
+     },
+     "program": "spl-token-2022",
+     "space": 415
+    },
+    "executable": false,
+    "lamports": 2389350,
+    "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "rentEpoch": 18446744073709552000,
+    "space": 415
+   }
+  }
+ },
+ "cg": {
+  "/onchain/networks/solana/tokens/multi/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9?{}": {
+   "body": {
+    "data": [
+     {
+      "id": "solana_Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+      "type": "token",
+      "attributes": {
+       "address": "Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+       "name": "So Did Jesus",
+       "symbol": "Jesus",
+       "decimals": 6,
+       "image_url": null,
+       "coingecko_coin_id": null,
+       "total_supply": "1000000000000000.0",
+       "normalized_total_supply": "1000000000.0",
+       "price_usd": "0.000005765759661",
+       "fdv_usd": "5765.7596608186",
+       "total_reserve_in_usd": null,
+       "volume_usd": {
+        "h24": null
+       },
+       "market_cap_usd": null
+      },
+      "relationships": {
+       "top_pools": {
+        "data": [
+         {
+          "id": "solana_8GT7n64be2hguLqe6BGBaemAX8ZRxWPKDqQVHjvr2ASf",
+          "type": "pool"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "evidence": {
+    "source": "coingecko",
+    "path": "/onchain/networks/solana/tokens/multi/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+    "params": {},
+    "fetchedAt": "2026-12-12T18:59:09.171Z",
+    "id": "cg_cbc1e10e1cf2e5ca",
+    "sha256": "1cf2e5ca8cea29057fdba57d11e23131d7050d3cbf8285b5d7cb79c3252ae4a7"
+   }
+  },
+  "/onchain/networks/solana/tokens/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9/top_holders?{\"holders\":40}": {
+   "body": {
+    "data": []
+   },
+   "evidence": {
+    "source": "coingecko",
+    "path": "/onchain/networks/solana/tokens/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9/top_holders",
+    "params": {
+     "holders": 40
+    },
+    "fetchedAt": "2026-12-12T18:59:09.714Z",
+    "id": "cg_92bea4968fe32e40",
+    "sha256": "8fe32e407a1038ee38753b70e5374b3a46d6ae9d5f16cd5b73c53abaca8f5ed0"
+   }
+  },
+  "/onchain/networks/solana/tokens/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9/pools?{\"include\":\"dex\",\"page\":1}": {
+   "body": {
+    "data": [
+     {
+      "id": "solana_8GT7n64be2hguLqe6BGBaemAX8ZRxWPKDqQVHjvr2ASf",
+      "type": "pool",
+      "attributes": {
+       "base_token_price_usd": "0.000005629562766",
+       "base_token_price_native_currency": "0.0000000984990461257197",
+       "quote_token_price_usd": "57.53294767405249062131489417266313597684572146",
+       "quote_token_price_native_currency": "1.0",
+       "base_token_price_quote_token": "0.00000009849904613",
+       "quote_token_price_base_token": "10152382.5796612",
+       "address": "8GT7n64be2hguLqe6BGBaemAX8ZRxWPKDqQVHjvr2ASf",
+       "name": "Jesus / SOL",
+       "pool_created_at": "2026-12-12T18:58:36Z",
+       "token_price_usd": "0.000005629562766",
+       "fdv_usd": "5629.562766",
+       "market_cap_usd": null,
+       "price_change_percentage": {
+        "m5": "0.08",
+        "m15": "0.082",
+        "m30": "0.082",
+        "h1": "0.08",
+        "h6": "0.08",
+        "h24": "0.08"
+       },
+       "transactions": {
+        "m5": {
+         "buys": 19,
+         "sells": 3,
+         "buyers": 19,
+         "sellers": 3,
+         "unique_traders": 21
+        },
+        "m15": {
+         "buys": 19,
+         "sells": 3,
+         "buyers": 19,
+         "sellers": 3,
+         "unique_traders": 21
+        },
+        "m30": {
+         "buys": 19,
+         "sells": 3,
+         "buyers": 19,
+         "sellers": 3,
+         "unique_traders": 21
+        },
+        "h1": {
+         "buys": 19,
+         "sells": 3,
+         "buyers": 19,
+         "sellers": 3,
+         "unique_traders": 21
+        },
+        "h6": {
+         "buys": 19,
+         "sells": 3,
+         "buyers": 19,
+         "sellers": 3,
+         "unique_traders": 21
+        },
+        "h24": {
+         "buys": 19,
+         "sells": 3,
+         "buyers": 19,
+         "sellers": 3,
+         "unique_traders": 21
+        }
+       },
+       "volume_usd": {
+        "m5": "350.9779395418",
+        "m15": "350.9779395418",
+        "m30": "350.9779395418",
+        "h1": "350.9779395418",
+        "h6": "350.9779395418",
+        "h24": "350.9779395418"
+       },
+       "reserve_in_usd": "10495.7943"
+      },
+      "relationships": {
+       "base_token": {
+        "data": {
+         "id": "solana_Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+         "type": "token"
+        }
+       },
+       "quote_token": {
+        "data": {
+         "id": "solana_So11111111111111111111111111111111111111112",
+         "type": "token"
+        }
+       },
+       "dex": {
+        "data": {
+         "id": "pumpswap",
+         "type": "dex"
+        }
+       }
+      }
+     }
+    ],
+    "included": [
+     {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+       "name": "PumpSwap"
+      }
+     }
+    ]
+   },
+   "evidence": {
+    "source": "coingecko",
+    "path": "/onchain/networks/solana/tokens/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9/pools",
+    "params": {
+     "page": 1,
+     "include": "dex"
+    },
+    "fetchedAt": "2026-12-12T18:59:09.757Z",
+    "id": "cg_93d91236b86f4690",
+    "sha256": "b86f46900ebdff951004fb5a44fcf2db120a8bed00fcfd3e0275af5549df8bf8"
+   }
+  },
+  "/onchain/networks/solana/tokens/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9/info?{}": {
+   "body": {
+    "data": {
+     "id": "solana_Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+     "type": "token",
+     "attributes": {
+      "address": "Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9",
+      "name": "So Did Jesus",
+      "symbol": "Jesus",
+      "decimals": 6,
+      "image_url": null,
+      "image": {
+       "thumb": null,
+       "small": null,
+       "large": null
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [
+       "https://x.com/search"
+      ],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": "jesse_0466/status/2128648723119099935",
+      "description": "ossibly the most alpha response to an insult I’ve ever seen. This is going insanely viral. Just look at the quotes:",
+      "gt_score": 25.142857142857146,
+      "gt_score_details": {
+       "pool": 40,
+       "transaction": 0,
+       "creation": 0,
+       "info": 60,
+       "holders": 31.25
+      },
+      "gt_verified": false,
+      "categories": [],
+      "gt_category_ids": [],
+      "holders": {
+       "count": null,
+       "distribution_percentage": null,
+       "last_updated": null
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "G7EJhgMGKYrStkTSb5Fsd7Z9psrB4KKwNawE6tS7wuKm",
+      "developer_holding_percentage": "0.0"
+     }
+    }
+   },
+   "evidence": {
+    "source": "coingecko",
+    "path": "/onchain/networks/solana/tokens/Dw5VaXGRD75oM8Dqa4dHXLzBo5umufuiBt6c1Jpuxtn9/info",
+    "params": {},
+    "fetchedAt": "2026-12-12T18:59:09.792Z",
+    "id": "cg_a8bc24a2d21d38cb",
+    "sha256": "d21d38cb1ca94f4a95f660746f0e4746bcfd1765476b7fcf2e066c09f4f432c9"
+   }
+  }
+ }
+}
