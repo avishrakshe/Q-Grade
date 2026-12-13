@@ -4,7 +4,7 @@ const PLACEHOLDER = /YOUR_KEY|your_key_here/i;
 
 /** SOLANA_RPC_URL, or the public mainnet RPC when unset / still the placeholder. */
 export function resolveRpcUrl(env: Record<string, string | undefined>): { url: string; isPublic: boolean } {
-  const v = env.SOLANA_RPC_URL?.trim().replace(/^﻿/, "");
+  const v = env.SOLANA_RPC_URL?.trim().replace(/^\uFEFF/, "");
   if (!v || PLACEHOLDER.test(v)) return { url: PUBLIC_MAINNET_RPC, isPublic: true };
   // a value that isn't an http(s) URL (e.g. "False" from a bad env paste) must not break every live lookup
   if (!/^https?:\/\/[^\s]+$/i.test(v)) {
