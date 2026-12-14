@@ -24,6 +24,7 @@ const NAV = [
   ["/treasuries", "Treasuries"],
   ["/wallet", "Wallet"],
   ["/method", "Method"],
+  ["/app", "Get the app"],
 ] as const;
 
 function Mark() {

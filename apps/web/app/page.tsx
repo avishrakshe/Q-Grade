@@ -116,6 +116,9 @@ export default function Home() {
           <Link href="/wallet" className="btn-ghost">
             Check a wallet
           </Link>
+          <Link href="/app" className="btn-ghost">
+            Get the Android app
+          </Link>
         </div>
 
         {/* product shot: the live dashboard, unfolding as it scrolls in */}
@@ -398,6 +401,9 @@ export default function Home() {
           </Link>
           <Link href="/register" className="btn-ghost">
             Add a PQ backup
+          </Link>
+          <Link href="/app" className="btn-ghost">
+            Q-Shield for Android
           </Link>
         </div>
       </section>

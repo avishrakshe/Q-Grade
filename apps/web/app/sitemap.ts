@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { snapshot } from "@/lib/data";
 import { appUrl } from "@/lib/rating";
 
-const PAGES = ["", "/report", "/sectors", "/treasuries", "/dex", "/launches", "/wallet", "/register", "/method"];
+const PAGES = ["", "/report", "/sectors", "/treasuries", "/dex", "/launches", "/wallet", "/register", "/method", "/app"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
